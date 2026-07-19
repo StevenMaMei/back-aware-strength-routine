@@ -49,8 +49,8 @@
     .coverage p:last-child { color:var(--muted); font-size:.9rem; }
     .coverage-grid { display:flex; flex-wrap:wrap; gap:.42rem; margin-top:.78rem; }
     .coverage-grid span { display:inline-flex; align-items:center; padding:.3rem .57rem; border-radius:999px; color:#244c40; background:#e7eee8; font-size:.78rem; font-weight:800; }
-    .visual-note { margin:1rem 0 0; padding:.78rem .9rem; border:1px solid #c9d5cb; border-radius:.86rem; color:#34564a; background:#e7eee8; font-size:.86rem; }
-    .visual-note strong { color:var(--deep); }
+    .visual-note,.resume-note { margin:1rem 0 0; padding:.78rem .9rem; border:1px solid #c9d5cb; border-radius:.86rem; color:#34564a; background:#e7eee8; font-size:.86rem; }
+    .visual-note strong,.resume-note strong { color:var(--deep); }
     .list { display:grid; gap:.85rem; margin-top:1rem; }
     .exercise { overflow:hidden; background:var(--paper); }
     .exercise.optional { border-style:dashed; box-shadow:none; }
@@ -106,6 +106,7 @@
     </section>
 
     <nav class="days" aria-label="Workout day" id="dayTabs"></nav>
+    <p class="resume-note"><strong>Saved on this device:</strong> Choose the workout you are doing—not the calendar day. Your selected routine and completion marks will still be here next time.</p>
     <section class="session" aria-labelledby="dayTitle">
       <div><p class="kicker" id="dayName"></p><h2 id="dayTitle"></h2><p class="muted" id="daySubtitle"></p></div>
       <div class="count" aria-label="Completed exercise count"><strong id="countNum">0</strong><span>of <span id="countTotal">0</span> moves</span></div>
@@ -119,7 +120,7 @@
 
     <section class="card safety" id="safety"><p class="kicker">Your guardrails</p><h2>Do not train through nerve symptoms.</h2><ul><li>Stop an exercise for spreading leg pain, tingling, numbness, new weakness, sharp pain, or a clear worsening afterward.</li><li>Skip maxes, failure training, and fast reps. The conventional deadlift is a low-volume skill here, not a high-rep bent-over exercise.</li><li>For Tuesday’s pull-up/dip pair, begin the dip with assistance or a controlled low-depth bodyweight option, use only a shoulder-comfortable range, and switch to the back-supported chest-press substitute for pinching, numbness/tingling, weakness, or back compensation. Do a pull-up set, then a dip set, then rest 75–90 seconds—never train either half to failure.</li><li>Keep the treadmill conversational; avoid hard hills, sprints, or running that provokes symptoms.</li></ul><p class="setup"><strong>Your free rack is a good fit:</strong> This plan assumes a real free-barbell rack. Set safety arms before squats, use a reliable spotter or safety setup for bench press, and have an in-club trainer check the setup once. A Smith machine at another facility is not automatically a like-for-like substitute.</p><details class="urgent"><summary>When to seek urgent medical care</summary><p>Seek urgent care for new bladder or bowel changes, saddle/groin numbness, rapidly worsening weakness, or symptoms in both legs. Do not treat those as a workout problem.</p></details></section>
 
-    <section class="card deploy"><p class="kicker">Use it on your phone</p><h2>GitHub Pages in four steps</h2><ol><li>Create a new GitHub repository.</li><li>Upload this file as <code>index.html</code> in the repository root.</li><li>Open <strong>Settings → Pages</strong> and deploy from <code>main</code> / root.</li><li>Open the generated link on your phone and choose <strong>Add to Home Screen</strong>.</li></ol><p>This file is self-contained. It uses only browser storage for the green completion marks; no account or personal health data is sent anywhere.</p></section>
+    <section class="card deploy"><p class="kicker">Use it on your phone</p><h2>GitHub Pages in four steps</h2><ol><li>Create a new GitHub repository.</li><li>Upload this file as <code>index.html</code> in the repository root.</li><li>Open <strong>Settings → Pages</strong> and deploy from <code>main</code> / root.</li><li>Open the generated link on your phone and choose <strong>Add to Home Screen</strong>.</li></ol><p>This file is self-contained. It uses only browser storage for the selected workout and green completion marks; no account or personal health data is sent anywhere.</p></section>
   </main>
 
   <script>
@@ -207,9 +208,24 @@
       { key:'sat', short:'Sat', title:'F · Dumbbell shoulder press + upper back', subtitle:'Finish with a back-supported dumbbell shoulder press, face pull, hammer curl, and strict hanging knee raise—all within the 35-minute strength block.', effort:'RPE 5–6 · leave the gym feeling capable, not beaten up.', ex:[common.dbPress,common.cableFacePull,common.hammerTue,common.hangingKneeRaiseTuck] }
     ];
     const storeKey = 'back-aware-strength-static-v2';
-    const getState = () => { try { return JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch { return {}; } };
+    const getState = () => {
+      try {
+        const state = JSON.parse(localStorage.getItem(storeKey) || '{}');
+        return state && typeof state === 'object' && !Array.isArray(state) ? state : {};
+      } catch { return {}; }
+    };
     const saveState = state => { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch {} };
-    let selected = Math.max(0, new Date().getDay() - 1); if (new Date().getDay() === 0) selected = 0;
+    const calendarDay = new Date().getDay();
+    const calendarDefault = calendarDay === 0 ? 0 : Math.max(0, calendarDay - 1);
+    const savedSelectedDay = getState().selectedDay;
+    let selected = Number.isInteger(savedSelectedDay) && savedSelectedDay >= 0 && savedSelectedDay < days.length
+      ? savedSelectedDay
+      : calendarDefault;
+    const saveSelectedDay = day => {
+      const state = getState();
+      state.selectedDay = day;
+      saveState(state);
+    };
     const tabs = document.getElementById('dayTabs'), list = document.getElementById('exerciseList');
     function render() {
       const day = days[selected], state = getState();
@@ -222,7 +238,7 @@
       document.getElementById('countNum').textContent = complete;
       document.getElementById('countTotal').textContent = day.ex.length;
       list.innerHTML = day.ex.map((x,i) => { const key=`${day.key}-${x.id}`, done=!!state[key]; return `<article class="exercise card"><div class="exercise-head"><div class="num">${i+1}</div><div><p class="pattern">${x.pattern}</p><h3>${x.name}</h3><p class="equipment">${x.equipment}</p></div></div><div class="prescription"><span>${x.sets}</span><span>${x.rest} rest</span></div><button class="demo" data-video="${x.id}">Watch a short form demo</button><details class="details" ${i===0?'open':''}><summary>Form cues</summary><ul>${x.cues.map(c=>`<li>${c}</li>`).join('')}</ul><p class="replace"><strong>Replace it with:</strong> ${x.replace}</p></details><button class="complete ${done?'done':''}" data-complete="${x.id}" aria-pressed="${done}">Mark movement complete <span aria-hidden="true">✓</span></button></article>`; }).join('');
-      tabs.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => { selected=Number(button.dataset.day); render(); }));
+      tabs.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => { selected=Number(button.dataset.day); saveSelectedDay(selected); render(); }));
       list.querySelectorAll('[data-complete]').forEach(button => button.addEventListener('click', () => { const state=getState(), key=`${day.key}-${button.dataset.complete}`; state[key]=!state[key]; saveState(state); render(); }));
     }
     function renderDirect() {
@@ -254,6 +270,7 @@
       });
       tabs.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
         selected = Number(button.dataset.day);
+        saveSelectedDay(selected);
         renderDirect();
       }));
       list.querySelectorAll('[data-complete]').forEach(button => button.addEventListener('click', () => {
