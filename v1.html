@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <title>v1 (archived) · Back-Aware Strength | Planet Fitness</title>
+  <style>
+    :root { --ink:#14231f; --muted:#596861; --paper:#fffdf8; --canvas:#f4f2ea; --moss:#1f5d4e; --deep:#123e34; --lime:#c9ed87; --amber:#ffefc8; --line:#d8d9d0; --danger:#873322; --shadow:0 12px 34px rgba(20,35,31,.09); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:radial-gradient(circle at 92% 0,rgba(201,237,135,.45),transparent 27rem),var(--canvas); font:16px/1.48 Arial,Helvetica,sans-serif; }
+    button,a,summary { -webkit-tap-highlight-color:transparent; }
+    button { font:inherit; cursor:pointer; }
+    button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid #096ac1; outline-offset:3px; }
+    .shell { width:min(100%,760px); margin:auto; padding:0 17px 100px; }
+    header { padding:2.2rem 0 1.25rem; }
+    .eyebrow,.kicker { margin:0; color:var(--moss); font-size:.74rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; letter-spacing:-.04em; line-height:1.05; }
+    h1 { max-width:12ch; margin:.42rem 0 0; font-size:clamp(2.55rem,11vw,4.3rem); }
+    h2 { margin:.25rem 0 0; font-size:clamp(1.55rem,6vw,2.15rem); }
+    h3 { margin:.12rem 0 0; font-size:1.42rem; }
+    p { margin:.55rem 0 0; }
+    .muted { color:var(--muted); }
+    .chips,.prescription { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .chips { margin-top:1rem; }
+    .chip,.prescription span { display:inline-flex; align-items:center; padding:.28rem .6rem; border-radius:999px; font-size:.8rem; font-weight:800; }
+    .chip { color:#18463d; background:rgba(201,237,135,.8); }
+    .warning,.format,.card { border:1px solid var(--line); border-radius:1.05rem; box-shadow:var(--shadow); }
+    .warning { display:grid; grid-template-columns:1fr auto; gap:.8rem; align-items:center; padding:1rem; color:#3d2b0c; background:var(--amber); border-color:#e2c76e; }
+    .warning .kicker { color:#775810; }
+    .warning p:not(.kicker) { font-size:.9rem; line-height:1.38; }
+    .warning a,.demo { display:inline-grid; place-items:center; min-height:44px; padding:.55rem .7rem; border:0; border-radius:.68rem; color:#fff; background:var(--deep); font-size:.82rem; font-weight:800; text-align:center; text-decoration:none; }
+    .days { display:flex; gap:.5rem; margin:1.25rem -17px 1rem; padding:0 17px .3rem; overflow-x:auto; }
+    .day { min-width:58px; min-height:52px; border:1px solid var(--line); border-radius:.8rem; color:var(--muted); background:rgba(255,253,248,.72); font-weight:800; }
+    .day span,.day small { display:block; }
+    .day small { margin-top:.1rem; color:#87928d; font-size:.64rem; letter-spacing:.1em; }
+    .day.active { border-color:var(--moss); color:white; background:var(--moss); box-shadow:0 4px 0 var(--deep); transform:translateY(-2px); }
+    .day.active small { color:var(--lime); }
+    .session { display:grid; grid-template-columns:1fr auto; gap:.85rem; align-items:end; margin:.2rem 0 .85rem; }
+    .count { display:grid; place-items:center; width:78px; height:78px; border:1px solid #aed36b; border-radius:50%; color:var(--deep); background:var(--lime); text-align:center; }
+    .count strong { display:block; font-size:1.45rem; line-height:1; }
+    .count span { display:block; font-size:.7rem; font-weight:800; }
+    .format { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; padding:.88rem; color:#34564a; background:#e7eee8; border-color:#c9d5cb; }
+    .format div { display:flex; align-items:center; gap:.45rem; font-size:.82rem; font-weight:800; }
+    .number { font:700 1.9rem/1 Georgia,"Times New Roman",serif; letter-spacing:-.08em; }
+    .format p { grid-column:1/-1; margin:.1rem 0 0; padding-top:.6rem; border-top:1px solid #c9d5cb; color:var(--deep); font-size:.83rem; font-weight:800; }
+    .coverage { margin-top:1rem; padding:1rem; background:var(--paper); }
+    .coverage p:last-child { color:var(--muted); font-size:.9rem; }
+    .coverage-grid { display:flex; flex-wrap:wrap; gap:.42rem; margin-top:.78rem; }
+    .coverage-grid span { display:inline-flex; align-items:center; padding:.3rem .57rem; border-radius:999px; color:#244c40; background:#e7eee8; font-size:.78rem; font-weight:800; }
+    .visual-note,.resume-note { margin:1rem 0 0; padding:.78rem .9rem; border:1px solid #c9d5cb; border-radius:.86rem; color:#34564a; background:#e7eee8; font-size:.86rem; }
+    .visual-note strong,.resume-note strong { color:var(--deep); }
+    .list { display:grid; gap:.85rem; margin-top:1rem; }
+    .exercise { overflow:hidden; background:var(--paper); }
+    .exercise.optional { border-style:dashed; box-shadow:none; }
+    .exercise-head { display:grid; grid-template-columns:auto 1fr; gap:.72rem; padding:1rem 1rem .55rem; }
+    .num { display:grid; place-items:center; width:2.1rem; height:2.1rem; border-radius:.64rem; color:var(--deep); background:var(--lime); font:700 1.25rem/1 Georgia,"Times New Roman",serif; }
+    .pattern { margin:0; color:var(--moss); font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .equipment { margin:.27rem 0 0; color:var(--muted); font-size:.83rem; }
+    .prescription { padding:0 1rem .75rem; }
+    .prescription span { color:#4d5d57; background:#edf0eb; }
+    .form-preview { position:relative; display:block; margin:0 1rem .75rem; overflow:hidden; border:1px solid #b7d575; border-radius:.78rem; color:#fff; background:#123e34; text-decoration:none; }
+    .form-preview img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; opacity:.9; }
+    .form-preview span { position:absolute; right:.5rem; bottom:.5rem; padding:.28rem .5rem; border-radius:.45rem; color:#fff; background:rgba(18,62,52,.9); font-size:.74rem; font-weight:800; }
+    .main-muscles { margin:0 1rem .78rem; padding:.72rem; border:1px solid #d5ddd5; border-radius:.72rem; background:#f4f7f1; }
+    .main-muscles > p { margin:0 0 .45rem; color:var(--deep); font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .muscle-list { display:flex; flex-wrap:wrap; gap:.34rem; }
+    .muscle-list span { display:inline-flex; align-items:center; padding:.22rem .48rem; border-radius:999px; color:#34564a; background:#e3ece2; font-size:.76rem; font-weight:800; }
+    .demo { width:calc(100% - 2rem); margin:0 1rem; }
+    .details { margin:.8rem 1rem 0; border-top:1px solid var(--line); color:var(--muted); }
+    summary { display:flex; align-items:center; min-height:44px; color:var(--deep); font-size:.9rem; font-weight:800; cursor:pointer; }
+    .details ul,.guide ol,.safety ul,.deploy ol { margin:.1rem 0 .7rem; padding-left:1.2rem; font-size:.88rem; }
+    .details li,.guide li,.safety li,.deploy li { margin:.37rem 0; }
+    .replace { margin:0 0 .8rem; padding:.62rem .68rem; border-radius:.62rem; color:#45544e; background:#edf2ed; font-size:.84rem; }
+    .complete { display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.8rem 1rem; border:0; border-top:1px solid var(--line); width:100%; color:var(--deep); background:#faf9f3; font-weight:800; text-align:left; }
+    .complete span { display:grid; place-items:center; min-width:28px; height:28px; border:1px solid #aac4b2; border-radius:50%; color:transparent; }
+    .complete.done { color:#1d5b3c; background:#eef8df; }
+    .complete.done span { color:var(--deep); border-color:#9dca60; background:var(--lime); }
+    .guide,.safety,.deploy { margin-top:1rem; padding:1.05rem; background:var(--paper); }
+    .guide { border-color:#b7d575; background:#f0f7e6; }
+    .safety { border-color:#e9bfab; background:#fff5ef; }
+    .safety .kicker { color:#a64533; }
+    .setup { margin:.85rem 0 0; padding:.68rem; border-radius:.68rem; color:#5b3a20; background:#fff0d7; font-size:.87rem; }
+    .urgent { margin-top:.85rem; padding:.68rem; border:1px solid #e2b19a; border-radius:.68rem; color:#723021; background:#ffe8dc; }
+    .urgent summary { color:#723021; }
+    .urgent p { margin:0 0 .2rem; font-size:.88rem; }
+    .deploy { color:#40534c; }
+    code { padding:.05rem .25rem; border-radius:.2rem; background:#e9ece8; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.86em; }
+    @media (max-width:390px) { .warning { grid-template-columns:1fr; } .warning a { justify-self:start; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <p class="resume-note"><strong>Archived v1 routine.</strong> The current plan is the core-focus v2 — <a href="./">open v2</a>.</p>
+    <header>
+      <p class="eyebrow">Back-aware strength · Planet Fitness</p>
+      <h1>Strong for real life.</h1>
+      <p class="muted">A six-day whole-body plan built around your barbell squat, deadlift, flat bench, and incline bench: <strong>25 minutes treadmill</strong> + <strong>35 minutes strength</strong>.</p>
+      <div class="chips"><span class="chip">6 days / week</span><span class="chip">Barbell anchors stay</span><span class="chip">Whole body across the week</span><span class="chip">No maxing out</span></div>
+    </header>
+
+    <section class="warning" aria-labelledby="disclaimer-title">
+      <div><p class="kicker" id="disclaimer-title">Read before starting</p><p>This is general fitness guidance, not medical care. With active sciatica or an unclear diagnosis, get a clinician or physical therapist’s OK before loaded progression.</p></div>
+      <a href="#safety">Safety rules</a>
+    </section>
+
+    <nav class="days" aria-label="Workout day" id="dayTabs"></nav>
+    <p class="resume-note"><strong>Saved on this device:</strong> Choose the workout you are doing—not the calendar day. Your selected routine and completion marks will still be here next time.</p>
+    <section class="session" aria-labelledby="dayTitle">
+      <div><p class="kicker" id="dayName"></p><h2 id="dayTitle"></h2><p class="muted" id="daySubtitle"></p></div>
+      <div class="count" aria-label="Completed exercise count"><strong id="countNum">0</strong><span>of <span id="countTotal">0</span> moves</span></div>
+    </section>
+    <section class="format" aria-label="Time and effort guide"><div><span class="number">25</span><span>min easy/moderate treadmill</span></div><div><span class="number">35</span><span>min strength block</span></div><p id="effort"></p></section>
+    <section class="card coverage" aria-labelledby="coverage-title"><p class="kicker">Whole-body coverage</p><h2 id="coverage-title">Every system gets trained—across the week.</h2><div class="coverage-grid" aria-label="Weekly movement coverage"><span>Legs / squat</span><span>Hinge / glutes</span><span>Chest / press</span><span>Back / pull</span><span>Shoulders</span><span>Arms + grip</span><span>Trunk stability</span></div><p>No single 35-minute session has to do everything. The six sessions together cover the full body while keeping the back-sensitive barbell work low-volume and repeatable.</p></section>
+    <p class="visual-note"><strong>Visual form references:</strong> Images are quick visual references. Use the written cues and video to learn an unfamiliar movement.</p>
+    <section class="list" id="exerciseList" aria-label="Exercises"></section>
+
+    <section class="card guide"><p class="kicker">Progress deliberately</p><h2>Keep the barbell. Manage the dose.</h2><ol><li>For weeks 1–2, do only <strong>2 work sets</strong> of every movement, at RPE 5–6.</li><li>Then use the listed sets only if symptoms stayed stable. Leave 3–4 clean reps in reserve on the barbell lifts.</li><li>After two sessions at the top of the range with clean form and no flare later that day or the next morning, add the smallest available weight. Change only one variable at a time.</li></ol><p>The duplicate light back-squat slot is consolidated into Monday’s primary squat dose so the rack session stays within the 35-minute strength block. The foundational barbell back squat, Wednesday floor deadlift, flat bench, and incline bench all remain in the plan.</p></section>
+
+    <section class="card safety" id="safety"><p class="kicker">Your guardrails</p><h2>Do not train through nerve symptoms.</h2><ul><li>Stop an exercise for spreading leg pain, tingling, numbness, new weakness, sharp pain, or a clear worsening afterward.</li><li>Skip maxes, failure training, and fast reps. The conventional deadlift is a low-volume skill here, not a high-rep bent-over exercise.</li><li>For Tuesday’s pull-up/dip pair, begin the dip with assistance or a controlled low-depth bodyweight option, use only a shoulder-comfortable range, and switch to the back-supported chest-press substitute for pinching, numbness/tingling, weakness, or back compensation. Do a pull-up set, then a dip set, then rest 75–90 seconds—never train either half to failure.</li><li>Keep the treadmill conversational; avoid hard hills, sprints, or running that provokes symptoms.</li></ul><p class="setup"><strong>Your free rack is a good fit:</strong> This plan assumes a real free-barbell rack. Set safety arms before squats, use a reliable spotter or safety setup for bench press, and have an in-club trainer check the setup once. A Smith machine at another facility is not automatically a like-for-like substitute.</p><details class="urgent"><summary>When to seek urgent medical care</summary><p>Seek urgent care for new bladder or bowel changes, saddle/groin numbness, rapidly worsening weakness, or symptoms in both legs. Do not treat those as a workout problem.</p></details></section>
+
+    <section class="card deploy"><p class="kicker">Use it on your phone</p><h2>GitHub Pages in four steps</h2><ol><li>Create a new GitHub repository.</li><li>Upload this file as <code>index.html</code> in the repository root.</li><li>Open <strong>Settings → Pages</strong> and deploy from <code>main</code> / root.</li><li>Open the generated link on your phone and choose <strong>Add to Home Screen</strong>.</li></ol><p>This file is self-contained. It uses only browser storage for the selected workout and green completion marks; no account or personal health data is sent anywhere.</p></section>
+  </main>
+
+  <script>
+    const source = (id, start) => 'https://www.youtube.com/watch?v=' + id + '&t=' + (start || 8) + 's';
+    const clip = (id, start) => ({ id:id, source:source(id, start), thumbnail:'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
+    const common = {
+      squat: { id:'squat', name:'Barbell back squat', equipment:'Free barbell + rack, safety arms, and a spotter when available', sets:'3 × 5', rest:'2:00', pattern:'Squat / stand', video:clip('-bJIpOq-LWk'), cues:['Set safety arms/spotter first; use a depth you can control without symptoms.','Brace before descending, keep the load balanced over mid-foot, and move smoothly.','Stop the set if your back position, control, or symptoms change—no grindy reps.'], replace:'Light barbell box squat after a trainer or clinician confirms the setup.' },
+      bench: { id:'bench', name:'Flat barbell bench press', equipment:'Barbell, flat bench, and a spotter or safety setup', sets:'3 × 5–8', rest:'2:00', pattern:'Push', video:clip('CayG6UYqL8g'), cues:['Set safeties or use a reliable spotter before work sets.','Keep feet planted, wrists stacked, and shoulders set on the bench.','Lower with control, then press without bouncing or chasing failure.'], replace:'Dumbbell floor press if the setup or shoulder position does not feel right.' },
+      deadlift: { id:'deadlift', name:'Conventional barbell deadlift', equipment:'Free barbell + plates; use only a setup you have already tolerated', sets:'2 × 3–5', rest:'2:00', pattern:'Hip extension', video:clip('Z6gcRfPNcZo'), cues:['Set up with the bar over mid-foot; brace before you take the slack out of the bar.','Push the floor away and keep the bar close—do not rush the first rep.','End the set when bracing, back control, or symptoms change; leave reps in reserve.'], replace:'Bar-from-blocks deadlift after a trainer/clinician sets the height; do not assume a Smith deadlift is equivalent.' },
+      boxSquat: { id:'box-squat', name:'Light barbell box squat', equipment:'Free barbell, rack safety arms, and a stable box at a comfortable height', sets:'2 × 5', rest:'2:00', pattern:'Squat / stand', video:clip('QE_4T0toDGM'), cues:['Use the box only as a consistent depth cue—do not rock or collapse onto it.','Choose a height and load that let you brace and stand smoothly without symptoms.','Keep this noticeably easier than Monday; it is technique practice, not a test.'], replace:'Supported split squat or box sit-to-stand.' },
+      legCurl: { id:'leg-curl', name:'Seated leg curl', equipment:'Seated leg-curl machine', sets:'2 × 8–10', rest:'1:15', pattern:'Knee flexion', video:clip('_2Kd0d-JEUM'), cues:['Align the machine pivot with your knee joint.','Keep hips pinned to the seat; do not rock backward.','Curl with control and take two seconds to return.'], replace:'Lying leg curl with a comfortable range.' },
+      deadBug: { id:'dead-bug', name:'Dead bug', equipment:'Floor mat', sets:'2 × 5–6 / side', rest:'1:00', pattern:'Brace', video:clip('bxn9FBrt4-A'), cues:['Exhale gently and keep ribs stacked over your pelvis.','Move only as far as your low back stays quiet and controlled.','Slow is the point—shorten the lever before adding reps.'], replace:'Bird dog with a shorter reach.' },
+      row: { id:'row', name:'Seated machine row', equipment:'Seated row or chest-supported row', sets:'3 × 6–8', rest:'2:00', pattern:'Pull', video:clip('k0cTJCfxa0Y'), cues:['Set your chest and torso against the support; stay tall.','Pull elbows toward your ribs without leaning back.','Pause briefly, then return the handle under control.'], replace:'Chest-supported dumbbell row.' },
+      pullup: { id:'assisted-pullup', name:'Assisted pull-up', equipment:'Assisted pull-up machine', sets:'2 × 4–6', rest:'1:30', pattern:'Vertical pull', video:clip('I3Tq13KAAZw'), cues:['Use enough assistance that every rep stays smooth.','Start by drawing your shoulders down, then pull elbows to ribs.','No swinging, kicking, or shrugging into the ears.'], replace:'Neutral-grip lat pulldown.' },
+      hold: { id:'dumbbell-hold', name:'Bilateral dumbbell hold', equipment:'Two dumbbells from an elevated rack or bench', sets:'2 × 20–30 sec', rest:'1:15', pattern:'Carry / grip', video:clip('LJaq4BS7KpE'), cues:['Start from a raised surface if picking up from the floor irritates your back.','Stand tall with the weights equal at your sides.','Breathe normally; stop before you lean, twist, or shrug.'], replace:'Short bilateral farmer carry on a clear path.' },
+      splitSquat: { id:'split-squat', name:'Supported split squat', equipment:'Rail, post, or TRX; rear foot stays on the floor', sets:'2 × 6–8 / side', rest:'1:30', pattern:'Single-leg stand', video:clip('hbw7hdyOpq0'), cues:['Hold a stable support and keep both feet on the floor.','Use a short, pain-free range; your front knee tracks over the foot.','Push through the front foot to stand—do not chase depth.'], replace:'Single-leg leg press or low supported step-up.' },
+      facePull: { id:'face-pull', name:'Face pull', equipment:'Cable rope', sets:'2 × 10–12', rest:'1:00', pattern:'Upper-back balance', video:clip('eTCBSFlCJ_s'), cues:['Use a very light load and stand in a relaxed, tall posture.','Pull the rope toward eye level with elbows high but not shrugged.','Avoid leaning or using the low back to finish the rep.'], replace:'Reverse fly machine with chest support.' },
+      birdDog: { id:'bird-dog', name:'Bird dog', equipment:'Floor mat', sets:'2 × 5–6 / side', rest:'1:00', pattern:'Brace', video:clip('ZdAHe9_HeEw'), cues:['Set up with hands under shoulders and knees under hips.','Reach long without rotating your pelvis or arching your back.','Use a shorter reach if control slips; move slowly.'], replace:'Dead bug with a shorter range.' },
+      sidePlank: { id:'side-plank', name:'Side plank from knees', equipment:'Floor mat', sets:'2 × 15–25 sec / side', rest:'1:00', pattern:'Side brace', video:clip('44ND4bOB-T0'), cues:['Set your elbow below your shoulder and keep knees bent.','Lift until shoulders, hips, and knees make a long line.','End the set before hips sag, you hold your breath, or symptoms appear.'], replace:'Dead bug with both feet close to the floor.' },
+      bridge: { id:'bridge', name:'Glute drive or floor bridge', equipment:'Glute-drive machine or floor mat', sets:'3 × 8–10', rest:'1:30', pattern:'Hip extension', video:clip('Z3cY3d3BBo4'), cues:['Start with ribs down and feet planted firmly.','Drive through your heels until your body forms a straight line.','Stop at the straight line—do not arch your low back at the top.'], replace:'Unloaded floor bridge or a smaller range.' }
+    };
+    Object.assign(common, {
+      backSquat: { id:'back-squat', name:'Barbell back squat', equipment:'Free barbell + rack, safety arms, and a spotter when available', sets:'3 × 4–6', rest:'2:00', pattern:'Legs / squat', video:clip('-bJIpOq-LWk'), cues:['Set safety arms/spotter first; use a depth you can control without symptoms.','Brace before descending, keep the load balanced over mid-foot, and move smoothly.','Stop the set if your back position, control, or symptoms change—no grindy reps.'], replace:'A light box squat after a trainer or clinician confirms the setup.' },
+      flatBenchHeavy: { id:'flat-bench-heavy', name:'Flat barbell bench press', equipment:'Barbell, flat bench, and a spotter or safety setup', sets:'3 × 4–6', rest:'2:00', pattern:'Chest / press', video:clip('CayG6UYqL8g'), cues:['Set safeties or use a reliable spotter before work sets.','Keep feet planted, wrists stacked, and shoulders set on the bench.','Lower with control, then press without bouncing or chasing failure.'], replace:'Dumbbell floor press if the setup or shoulder position does not feel right.' },
+      chestRow2: { id:'chest-row-mon', name:'Chest-supported dumbbell row', equipment:'Incline bench + two dumbbells; chest stays on the pad', sets:'2 × 8–10', rest:'1:15', pattern:'Back / pull', video:clip('_b6ch2nIchk'), cues:['Set the bench angle so your chest stays supported throughout.','Row toward your ribs without lifting your chest or twisting.','Choose a load that lets you pause briefly without shrugging.'], replace:'Seated cable row with chest/torso support.' },
+      chestRow3: { id:'chest-row-thu', name:'Chest-supported dumbbell row', equipment:'Incline bench + two dumbbells; chest stays on the pad', sets:'3 × 8–10', rest:'1:15', pattern:'Back / pull', video:clip('_b6ch2nIchk'), cues:['Keep your chest on the pad so the back is not supporting a bent-over row.','Row elbows toward your ribs and return the weights slowly.','Stop if you need to twist, jerk, or arch to finish a rep.'], replace:'Seated cable row with chest/torso support.' },
+      deadBugFive: { id:'dead-bug-five', name:'Dead bug', equipment:'Floor mat', sets:'2 × 5 / side', rest:'1:00', pattern:'Trunk stability', video:clip('bxn9FBrt4-A'), cues:['Exhale gently and keep ribs stacked over your pelvis.','Move only as far as your low back stays quiet and controlled.','Slow is the point—shorten the lever before adding reps.'], replace:'Bird dog with a shorter reach.' },
+      pullupTue: { id:'assisted-pullup-tue', name:'Assisted / neutral-grip pull-up', equipment:'Assisted pull-up machine; choose neutral grips if available', sets:'2 × 4–6', rest:'Then dip set → 75–90 sec', pattern:'Back / vertical pull', video:clip('I3Tq13KAAZw'), cues:['Use enough assistance that every rep stays smooth.','Start by drawing your shoulders down, then pull elbows to ribs.','Pair it in order: pull-up set → dip set → 75–90 sec rest. Do not take the pull-up set to failure.'], replace:'Neutral-grip lat pulldown.' },
+      pullupThu: { id:'assisted-pullup-thu', name:'Assisted / neutral-grip pull-up', equipment:'Assisted pull-up machine; choose neutral grips if available', sets:'2 × 4–6', rest:'1:30', pattern:'Back / vertical pull', video:clip('I3Tq13KAAZw'), cues:['Use assistance that lets you keep the torso still.','Pull smoothly; keep your neck long and shoulders away from ears.','Finish with one or two clean reps still available.'], replace:'Neutral-grip lat pulldown.' },
+      dbPress: { id:'seated-db-press', name:'Back-supported seated dumbbell press', equipment:'Upright bench with back support + two dumbbells', sets:'2 × 6–8', rest:'1:30', pattern:'Shoulders / press', video:clip('E9ShwbwZ1zw'), cues:['Set the backrest upright and keep ribs down against the pad.','Start light; press without leaning back or forcing range.','Stop if shoulder or nerve symptoms appear.'], replace:'Machine shoulder press with a backrest and a pain-free range.' },
+      inclineDbPressFriday: { id:'back-supported-incline-db-press', name:'Back-supported incline dumbbell press', equipment:'Incline bench with a locked backrest + two dumbbells; no rack', sets:'3 × 8–10', rest:'1:30', pattern:'Chest / press', video:clip('4eusnSBHniE'), cues:['Set a modest incline and keep your upper back against the pad throughout the set.','Keep feet planted, wrists stacked, and ribs down as you press.','Lower with control and stop well before a grind, shoulder pain, or symptom change.'], replace:'Machine chest press with a backrest and a pain-free range.' },
+      dipTue: { id:'assisted-or-controlled-bodyweight-dip', name:'Assisted / controlled low-depth bodyweight dip', equipment:'Assisted pull-up/dip station or stable parallel dip bars; no rack', sets:'2 × 6–8', rest:'75–90 sec', pattern:'Chest + triceps / press', video:clip('2z8JmcrW-As'), cues:['This is the second card in the Tuesday pair: pull-up set → dip set → 75–90 sec rest.','Start with the assisted-dip station and a deliberately low depth; use bodyweight only when every rep is smooth, shoulders feel comfortable, and your torso stays still.','Keep hands just outside shoulder width, ribs stacked, and shoulders down away from your ears; use only a light forward lean if it feels comfortable.','Lower only to a shoulder-comfortable depth—do not force the bottom stretch or let your elbows flare—then press smoothly. Stop for shoulder pinching, radiating symptoms, tingling/numbness, loss of control, or back compensation; do not train to failure.'], replace:'Back-supported machine chest press with a comfortable, pain-free range.' },
+      farmer: { id:'bilateral-farmer-carry', name:'Bilateral dumbbell farmer carry', equipment:'Two dumbbells + a clear, flat walking lane; no barbell rack', sets:'2 × 30–45 sec', rest:'1:15', pattern:'Arms + grip / carry', video:clip('p5MNNosenJc'), cues:['Start from an elevated bench or dumbbell storage shelf if a floor pickup bothers your back.','Walk tall with equal loads, short quiet steps, and relaxed shoulders.','Stop before leaning, twisting, breath-holding, or grip failure changes posture.'], replace:'Static bilateral dumbbell hold from an elevated surface.' },
+      hammerTue: { id:'hammer-curl-tue', name:'Dumbbell hammer curl', equipment:'Two light dumbbells; stand tall or sit with back support', sets:'2 × 8–10', rest:'1:00', pattern:'Arms + grip', video:clip('CFBZ4jN1CMI'), cues:['Keep a neutral thumb-up grip and elbows close to your ribs.','Avoid swinging, leaning back, or turning it into a full-body lift.','Lower slowly and leave a few clean reps in reserve.'], replace:'Seated hammer curl with back support.' },
+      conventionalDeadlift: { id:'conventional-deadlift', name:'Conventional barbell deadlift', equipment:'Free barbell + plates on the floor — no rack required; use only a setup you have already tolerated', sets:'2 × 3–5', rest:'2:00', pattern:'Hinge / legs', video:clip('Z6gcRfPNcZo'), cues:['Set up from the floor with the bar over mid-foot; brace before taking the slack out of the bar.','Push the floor away and keep the bar close—do not rush the first rep.','End the set when bracing, back control, or symptoms change; leave reps in reserve.'], replace:'Bar-from-blocks deadlift after a trainer or clinician sets the height; a Smith deadlift is not equivalent.' },
+      dbHipBridge: { id:'db-hip-bridge', name:'Dumbbell hip bridge / glute drive', equipment:'Floor mat with a light dumbbell across the hips, or glute-drive machine', sets:'2 × 8–10', rest:'1:15', pattern:'Hinge / glutes', video:clip('E6VLOEz7tWE'), cues:['Start with ribs down and feet planted firmly.','Drive through your heels until your body forms a straight line.','Stop at the straight line—do not arch your low back at the top.'], replace:'Unloaded floor bridge or a smaller range.' },
+      sidePlankWed: { id:'side-plank-wed', name:'Modified side plank', equipment:'Floor mat; knees bent, elbow under shoulder', sets:'2 × 15–30 sec / side', rest:'1:00', pattern:'Trunk stability', video:clip('44ND4bOB-T0'), cues:['Set your elbow below your shoulder and keep knees bent.','Lift until shoulders, hips, and knees make a long line.','End before hips sag, you hold your breath, or symptoms appear.'], replace:'Dead bug with both feet closer to the floor.' },
+      sidePlankFri: { id:'side-plank-fri', name:'Modified side plank', equipment:'Floor mat; knees bent, elbow under shoulder', sets:'1 × 20 sec / side', rest:'1:00', pattern:'Trunk stability', video:clip('44ND4bOB-T0'), cues:['Make this a clean, submaximal hold after the upper-body work.','Keep the line from shoulders to knees; no breath-holding.','Use one set if that is the highest-quality option today.'], replace:'Dead bug with both feet closer to the floor.' },
+      reverseWrist: { id:'supported-reverse-wrist-curl', name:'Supported reverse wrist curl', equipment:'Very light dumbbell(s) or short bar; support forearms on a bench or thighs—no rack needed', sets:'2 × 12–15', rest:'1:00', pattern:'Forearms / wrist extension', video:clip('2WP49wiI2vg'), cues:['Sit and fully support your forearms, with wrists just beyond the bench or knees; use a bench-height setup rather than a floor pickup if needed.','Keep palms down, elbows still, and make a small, smooth wrist-only lift with a very light load.','Lower slowly; stop for wrist or elbow pain, tingling/numbness, or loss of control—do not train to failure.'], replace:'A shorter pain-free range, or skip this accessory work if wrists or elbows are irritated.' },
+      behindBackWrist: { id:'standing-behind-back-wrist-curl', name:'Standing behind-the-back wrist curl', equipment:'Very light fixed/short bar or two light dumbbells held behind hips; no rack—use a waist-height shelf if a floor pickup is not tolerated', sets:'2 × 12–15', rest:'1:00', pattern:'Forearms / wrist flexion', video:clip('BhnIBEZxseo'), cues:['Stand tall with arms straight and the light load behind your hips; set up from a bench-height shelf rather than bending for a floor pickup if that bothers your back.','Keep elbows still and shoulders relaxed; curl only at the wrists through a small, comfortable range.','Use slow reps and a light load. Stop for wrist/elbow pain, tingling/numbness, slipping, or any posture change.'], replace:'Supported palms-up wrist curl with a very light load, or skip it if holding a load behind you is uncomfortable.' },
+      optionalDiscGripPinch: { id:'optional-alternating-disc-grip-pinch', name:'Optional alternating dumbbell disc-grip/plate pinch finisher', equipment:'One light dumbbell gripped by an outer disc or one light plate; no rack—work beside a bench or low shelf', sets:'Optional · 1 × 20–30 sec / side', rest:'Only if 2 min remain', pattern:'Grip finisher · optional', optional:true, video:clip('SmKeko75Ym8'), cues:['Use this only after the planned Friday work, and only when at least two minutes remain in the 35-minute block.','Pinch the outer dumbbell disc or plate between thumb and fingers; stand tall and alternate sides without twisting.','Choose a load that cannot slip. Keep it close to a bench/shelf, never over your foot, and stop immediately for finger pain or slipping.'], replace:'Skip it—the two planned wrist-curl slots are already enough for the day.' },
+      splitSquat: { id:'supported-db-split-squat', name:'Supported dumbbell split squat', equipment:'Stable rail or machine handle + one light dumbbell; no rack', sets:'2 × 6–8 / side', rest:'1:30', pattern:'Legs / single-leg', video:clip('C3UGTxApK-w'), cues:['Use a stable rail or machine handle for balance; keep both feet on the floor.','Choose a short, pain-free range with a quiet torso.','Push through the front foot to stand—do not chase depth.'], replace:'Supported sit-to-stand or low supported step-up.' },
+      birdDogFive: { id:'bird-dog-five', name:'Bird dog', equipment:'Floor mat', sets:'2 × 5 / side', rest:'1:00', pattern:'Trunk stability', video:clip('ZdAHe9_HeEw'), cues:['Set up with hands under shoulders and knees under hips.','Reach long without rotating your pelvis or arching your back.','Use a shorter reach if control slips; move slowly.'], replace:'Dead bug with a shorter range.' },
+      inclineBench: { id:'incline-barbell-bench', name:'Barbell incline bench press', equipment:'Free barbell + incline bench + a reliable spotter or safety setup', sets:'2 × 6–8', rest:'1:30', pattern:'Chest / shoulders', video:clip('BjGLs6KGWUc'), cues:['Set the incline modestly and use a load you can control without shoulder discomfort.','Keep feet planted and shoulders set before unracking.','Lower smoothly and stop well before a grind.'], replace:'Back-supported incline dumbbell press with a pain-free range.' },
+      cableFacePull: { id:'cable-face-pull', name:'Cable face pull', equipment:'Cable rope', sets:'2 × 12–15', rest:'1:00', pattern:'Upper back / shoulders', video:clip('eTCBSFlCJ_s'), cues:['Use a light load and stay tall without leaning back.','Pull the rope toward eye level with elbows high but not shrugged.','Avoid using the low back to finish the rep.'], replace:'Chest-supported reverse fly machine.' },
+      hangingKneeRaiseTuck: { id:'hanging-knee-raise-tuck', name:'Hanging knee raise + pelvic tuck', equipment:'Pull-up bar or captain’s-chair station; begin with bent knees', sets:'2 × 5–8', rest:'1:15', pattern:'Direct abs / pelvic tuck', video:clip('D8LB_n9MSzc'), muscles:['Rectus abdominis', 'Obliques', 'Hip flexors', 'Grip'], cues:['Begin in an active hang with no swinging.','Lift bent knees, then gently tuck your tailbone toward your ribs at the top.','Lower slowly to a still hang before the next rep.','Stop for any radiating pain, numbness/tingling, weakness, or a next-day flare.'], replace:'Dead bug if the hang, tuck, or symptoms are not consistently comfortable.' },
+      hammerSat: { id:'hammer-or-wrist-curl', name:'Dumbbell hammer curl OR supported reverse wrist curl', equipment:'Choose one: two light dumbbells, or a light dumbbell/bar with forearms supported', sets:'2 × 10–15', rest:'1:00', pattern:'Arms + grip', video:clip('CFBZ4jN1CMI'), altVideo:{ label:'supported reverse wrist curl', source:source('2WP49wiI2vg', 8) }, cues:['Pick one option for the day—not both—and keep it light.','For hammer curls, keep elbows still; for wrist curls, keep forearms supported.','Use a smooth range and stop before any wrist, elbow, or nerve symptoms.'], replace:'Skip this accessory work if your forearms or elbows are irritated.' }
+    });
+    const musclesByExercise = {
+      backSquat:['Quads', 'glutes', 'adductors', 'trunk'],
+      flatBenchHeavy:['Chest', 'triceps', 'front shoulders'],
+      inclineBench:['Upper chest', 'triceps', 'front shoulders'],
+      inclineDbPressFriday:['Upper chest', 'triceps', 'front shoulders'],
+      dipTue:['Chest', 'triceps', 'front shoulders'],
+      conventionalDeadlift:['Glutes', 'hamstrings', 'upper back', 'grip'],
+      chestRow2:['Lats', 'mid-back', 'rear shoulders', 'biceps'],
+      chestRow3:['Lats', 'mid-back', 'rear shoulders', 'biceps'],
+      pullupTue:['Lats', 'upper back', 'biceps'],
+      pullupThu:['Lats', 'upper back', 'biceps'],
+      dbPress:['Shoulders', 'triceps', 'upper chest'],
+      farmer:['Forearms/grip', 'upper back', 'trunk'],
+      hammerTue:['Biceps', 'brachialis', 'forearms'],
+      hammerSat:['Biceps', 'brachialis', 'forearms'],
+      reverseWrist:['Wrist extensors', 'brachioradialis', 'finger extensors'],
+      behindBackWrist:['Wrist flexors', 'finger flexors', 'forearms'],
+      optionalDiscGripPinch:['Thumb', 'finger flexors', 'forearms / grip'],
+      dbHipBridge:['Glutes', 'hamstrings', 'trunk'],
+      splitSquat:['Quads', 'glutes', 'adductors'],
+      cableFacePull:['Rear shoulders', 'mid/lower traps', 'rotator cuff'],
+      hangingKneeRaiseTuck:['Rectus abdominis', 'Obliques', 'Hip flexors', 'Grip'],
+      deadBugFive:['Deep abdominals', 'hip flexors'],
+      birdDogFive:['Deep core', 'glutes', 'spinal stabilizers'],
+      sidePlankWed:['Obliques', 'glute medius', 'shoulder stabilizers'],
+      sidePlankFri:['Obliques', 'glute medius', 'shoulder stabilizers']
+    };
+    Object.entries(musclesByExercise).forEach(([key, muscles]) => {
+      common[key].muscles = muscles;
+    });
+    const days = [
+      { key:'mon', short:'Mon', title:'A · Rack squat + bench', subtitle:'Keep the rack work together: back squat, flat bench, incline bench, then a chest-supported dumbbell row. The duplicate light-squat slot is consolidated into the primary squat dose so this stays within 35 minutes.', effort:'RPE 6–7 · follow the listed rests; 10 work sets fit the 35-minute strength cap.', ex:[common.backSquat,common.flatBenchHeavy,common.inclineBench,common.chestRow2] },
+      { key:'tue', short:'Tue', title:'B · Pull-up/dip pair, press + carry', subtitle:'Begin with a push-pull pair: pull-up set → dip set → 75–90 sec rest. Keep both halves submaximal—no failure—then do back-supported pressing, practical grip work, hammer curls, and supported reverse wrist curls. No rack needed.', effort:'RPE 6 · 12 focused work sets fit the 35-minute strength cap when the pull-up/dip pair uses its 75–90 sec post-pair rest and wrist-curl rest stays at 1:00; skip the accessory if wrists or elbows are irritated.', ex:[common.pullupTue,common.dipTue,common.dbPress,common.farmer,common.hammerTue,common.reverseWrist] },
+      { key:'wed', short:'Wed', title:'C · Floor deadlift, glutes + trunk', subtitle:'One low-volume conventional deadlift from the floor—no rack—plus back-friendly support work.', effort:'RPE 6 · low-volume hinge practice, never grindy.', ex:[common.conventionalDeadlift,common.dbHipBridge,common.sidePlankWed,common.cableFacePull] },
+      { key:'thu', short:'Thu', title:'D · Single-leg control + back', subtitle:'A rail or machine handle—not a rack—keeps the torso quiet while the legs and back work.', effort:'RPE 5–6 · control and symmetry over load.', ex:[common.splitSquat,common.chestRow3,common.pullupThu,common.birdDogFive] },
+      { key:'fri', short:'Fri', title:'E · No-rack chest + carry/core', subtitle:'Back-supported dumbbell chest work, bilateral farmer carries, face pulls, standing wrist curls, and side bracing—no barbell rack needed. Keep carries tall, equal-loaded, and short enough to preserve posture.', effort:'RPE 5–6 · 10 planned work sets across 5 movements stay inside the 35-minute strength cap. Add the optional alternating disc-grip/plate pinch only if at least 2 minutes remain; otherwise finish after the wrist curls.', ex:[common.inclineDbPressFriday,common.farmer,common.cableFacePull,common.behindBackWrist,common.sidePlankFri,common.optionalDiscGripPinch] },
+      { key:'sat', short:'Sat', title:'F · Dumbbell shoulder press + upper back', subtitle:'Finish with a back-supported dumbbell shoulder press, face pull, hammer curl, and strict hanging knee raise—all within the 35-minute strength block.', effort:'RPE 5–6 · leave the gym feeling capable, not beaten up.', ex:[common.dbPress,common.cableFacePull,common.hammerTue,common.hangingKneeRaiseTuck] }
+    ];
+    const storeKey = 'back-aware-strength-static-v2';
+    const getState = () => {
+      try {
+        const state = JSON.parse(localStorage.getItem(storeKey) || '{}');
+        return state && typeof state === 'object' && !Array.isArray(state) ? state : {};
+      } catch { return {}; }
+    };
+    const saveState = state => { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch {} };
+    const calendarDay = new Date().getDay();
+    const calendarDefault = calendarDay === 0 ? 0 : Math.max(0, calendarDay - 1);
+    const savedSelectedDay = getState().selectedDay;
+    let selected = Number.isInteger(savedSelectedDay) && savedSelectedDay >= 0 && savedSelectedDay < days.length
+      ? savedSelectedDay
+      : calendarDefault;
+    const saveSelectedDay = day => {
+      const state = getState();
+      state.selectedDay = day;
+      saveState(state);
+    };
+    const tabs = document.getElementById('dayTabs'), list = document.getElementById('exerciseList');
+    function render() {
+      const day = days[selected], state = getState();
+      tabs.innerHTML = days.map((d,i) => `<button class="day ${i===selected?'active':''}" aria-pressed="${i===selected}" data-day="${i}"><span>${d.short}</span><small>${d.title.split(' · ')[0]}</small></button>`).join('');
+      document.getElementById('dayName').textContent = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][selected];
+      document.getElementById('dayTitle').textContent = day.title;
+      document.getElementById('daySubtitle').textContent = day.subtitle;
+      document.getElementById('effort').textContent = day.effort;
+      const complete = day.ex.filter(x => state[`${day.key}-${x.id}`]).length;
+      document.getElementById('countNum').textContent = complete;
+      document.getElementById('countTotal').textContent = day.ex.length;
+      list.innerHTML = day.ex.map((x,i) => { const key=`${day.key}-${x.id}`, done=!!state[key]; return `<article class="exercise card"><div class="exercise-head"><div class="num">${i+1}</div><div><p class="pattern">${x.pattern}</p><h3>${x.name}</h3><p class="equipment">${x.equipment}</p></div></div><div class="prescription"><span>${x.sets}</span><span>${x.rest} rest</span></div><button class="demo" data-video="${x.id}">Watch a short form demo</button><details class="details" ${i===0?'open':''}><summary>Form cues</summary><ul>${x.cues.map(c=>`<li>${c}</li>`).join('')}</ul><p class="replace"><strong>Replace it with:</strong> ${x.replace}</p></details><button class="complete ${done?'done':''}" data-complete="${x.id}" aria-pressed="${done}">Mark movement complete <span aria-hidden="true">✓</span></button></article>`; }).join('');
+      tabs.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => { selected=Number(button.dataset.day); saveSelectedDay(selected); render(); }));
+      list.querySelectorAll('[data-complete]').forEach(button => button.addEventListener('click', () => { const state=getState(), key=`${day.key}-${button.dataset.complete}`; state[key]=!state[key]; saveState(state); render(); }));
+    }
+    function renderDirect() {
+      const day = days[selected];
+      const state = getState();
+      tabs.innerHTML = days.map((d, i) => '<button class="day ' + (i === selected ? 'active' : '') + '" aria-pressed="' + (i === selected) + '" data-day="' + i + '"><span>' + d.short + '</span><small>' + d.title.split(' · ')[0] + '</small></button>').join('');
+      document.getElementById('dayName').textContent = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][selected];
+      document.getElementById('dayTitle').textContent = day.title;
+      document.getElementById('daySubtitle').textContent = day.subtitle;
+      document.getElementById('effort').textContent = day.effort;
+      const plannedExercises = day.ex.filter(x => !x.optional);
+      const complete = plannedExercises.filter(x => state[day.key + '-' + x.id]).length;
+      document.getElementById('countNum').textContent = complete;
+      document.getElementById('countTotal').textContent = plannedExercises.length;
+      list.innerHTML = day.ex.map((x, i) => {
+        const key = day.key + '-' + x.id;
+        const done = !!state[key];
+        const altDemo = x.altVideo ? '<a class="demo" href="' + x.altVideo.source + '" target="_blank" rel="noopener">Play ' + x.altVideo.label + ' demo on YouTube ↗</a>' : '';
+        return '<article class="exercise card' + (x.optional ? ' optional' : '') + '"><div class="exercise-head"><div class="num">' + (i + 1) + '</div><div><p class="pattern">' + x.pattern + '</p><h3>' + x.name + '</h3><p class="equipment">' + x.equipment + '</p></div></div><div class="prescription"><span>' + x.sets + '</span><span>' + x.rest + ' rest</span></div><a class="demo" href="' + x.video.source + '" target="_blank" rel="noopener">Play form demo on YouTube ↗</a>' + altDemo + '<details class="details" ' + (i === 0 ? 'open' : '') + '><summary>Form cues</summary><ul>' + x.cues.map(c => '<li>' + c + '</li>').join('') + '</ul><p class="replace"><strong>Replace it with:</strong> ' + x.replace + '</p></details><button class="complete ' + (done ? 'done' : '') + '" data-complete="' + x.id + '" aria-pressed="' + done + '">' + (x.optional ? 'Mark optional finisher complete' : 'Mark movement complete') + ' <span aria-hidden="true">✓</span></button></article>';
+      }).join('');
+      const cards = list.querySelectorAll('.exercise');
+      day.ex.forEach((x, index) => {
+        const card = cards[index];
+        const prescription = card.querySelector('.prescription');
+        const muscleBadges = (x.muscles || []).map(muscle => '<span>' + muscle + '</span>').join('');
+        const visual = '<a class="form-preview" href="' + x.video.source + '" target="_blank" rel="noopener"><img src="' + x.video.thumbnail + '" loading="lazy" alt="Form preview: ' + x.name + '"><span>Watch form demo ↗</span></a>';
+        const muscleSection = '<section class="main-muscles" aria-label="Main muscles"><p>Main muscles</p><div class="muscle-list">' + muscleBadges + '</div></section>';
+        prescription.insertAdjacentHTML('afterend', visual + muscleSection);
+      });
+      tabs.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
+        selected = Number(button.dataset.day);
+        saveSelectedDay(selected);
+        renderDirect();
+      }));
+      list.querySelectorAll('[data-complete]').forEach(button => button.addEventListener('click', () => {
+        const next = getState();
+        const key = day.key + '-' + button.dataset.complete;
+        next[key] = !next[key];
+        saveState(next);
+        renderDirect();
+      }));
+    }
+    renderDirect();
+  </script>
+</body>
+</html>
