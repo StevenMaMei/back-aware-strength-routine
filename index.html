@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173f35">
-  <title>Back-Aware Core v2 | Planet Fitness</title>
+  <title>Long Game v3 | Planet Fitness</title>
   <style>
-    :root { --ink:#14231f; --muted:#596861; --paper:#fffdf8; --canvas:#f4f2ea; --moss:#1f5d4e; --deep:#123e34; --lime:#c9ed87; --amber:#ffefc8; --line:#d8d9d0; --danger:#873322; --shadow:0 12px 34px rgba(20,35,31,.09); }
+    :root { --ink:#14231f; --muted:#596861; --paper:#fffdf8; --canvas:#f4f2ea; --moss:#1f5d4e; --deep:#123e34; --lime:#c9ed87; --amber:#ffefc8; --line:#d8d9d0; --shadow:0 12px 34px rgba(20,35,31,.09); }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; color:var(--ink); background:radial-gradient(circle at 92% 0,rgba(201,237,135,.45),transparent 27rem),var(--canvas); font:16px/1.48 Arial,Helvetica,sans-serif; }
@@ -31,34 +31,26 @@
     .warning .kicker { color:#775810; }
     .warning p:not(.kicker) { font-size:.9rem; line-height:1.38; }
     .warning a,.demo { display:inline-grid; place-items:center; min-height:44px; padding:.55rem .7rem; border:0; border-radius:.68rem; color:#fff; background:var(--deep); font-size:.82rem; font-weight:800; text-align:center; text-decoration:none; }
-    .days { display:flex; gap:.5rem; margin:1.25rem -17px 1rem; padding:0 17px .3rem; overflow-x:auto; }
-    .day { min-width:58px; min-height:52px; border:1px solid var(--line); border-radius:.8rem; color:var(--muted); background:rgba(255,253,248,.72); font-weight:800; }
+    .days { display:grid; grid-template-columns:repeat(7,1fr); gap:.35rem; margin:1.25rem 0 1rem; }
+    .day { min-height:52px; padding:0; border:1px solid var(--line); border-radius:.8rem; color:var(--muted); background:rgba(255,253,248,.72); font-weight:800; font-size:.85rem; }
     .day span,.day small { display:block; }
-    .day small { margin-top:.1rem; color:#87928d; font-size:.64rem; letter-spacing:.1em; }
+    .day small { margin-top:.1rem; color:#87928d; font-size:.62rem; letter-spacing:.06em; }
     .day.active { border-color:var(--moss); color:white; background:var(--moss); box-shadow:0 4px 0 var(--deep); transform:translateY(-2px); }
     .day.active small { color:var(--lime); }
-    .session { display:grid; grid-template-columns:1fr auto; gap:.85rem; align-items:end; margin:.2rem 0 .85rem; }
-    .count { display:grid; place-items:center; width:78px; height:78px; border:1px solid #aed36b; border-radius:50%; color:var(--deep); background:var(--lime); text-align:center; }
-    .count strong { display:block; font-size:1.45rem; line-height:1; }
-    .count span { display:block; font-size:.7rem; font-weight:800; }
+    .session { display:grid; grid-template-columns:1fr auto; gap:.85rem; align-items:end; margin:1.1rem 0 .85rem; }
+    .count { display:grid; place-content:center; width:78px; height:78px; border:1px solid #aed36b; border-radius:50%; color:var(--deep); background:var(--lime); text-align:center; }
+    .count strong { display:block; font-size:1.45rem; line-height:1.1; }
+    .count > span { display:block; font-size:.7rem; font-weight:800; }
     .dose { display:inline-flex; align-items:center; margin-top:.6rem; padding:.26rem .62rem; border-radius:999px; font-size:.76rem; font-weight:800; }
     .dose.hard { color:#fff; background:var(--deep); }
     .dose.moderate { color:#18463d; background:rgba(201,237,135,.85); }
-    .dose.light { color:#34564a; background:#e7eee8; border:1px solid #c9d5cb; }
-    .format { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; padding:.88rem; color:#34564a; background:#e7eee8; border-color:#c9d5cb; }
-    .format div { display:flex; align-items:center; gap:.45rem; font-size:.82rem; font-weight:800; }
-    .number { font:700 1.9rem/1 Georgia,"Times New Roman",serif; letter-spacing:-.08em; }
-    .format p { grid-column:1/-1; margin:.1rem 0 0; padding-top:.6rem; border-top:1px solid #c9d5cb; color:var(--deep); font-size:.83rem; font-weight:800; }
-    .format p.treadmill { color:#34564a; font-weight:700; }
-    .coverage { margin-top:1rem; padding:1rem; background:var(--paper); }
-    .coverage p:last-child { color:var(--muted); font-size:.9rem; }
-    .coverage .week-total { color:var(--deep); font-size:.92rem; }
-    .coverage h3 { margin-top:.95rem; font-size:1.08rem; }
-    .coverage-grid { display:flex; flex-wrap:wrap; gap:.42rem; margin-top:.6rem; }
-    .coverage-grid span { display:inline-flex; align-items:center; gap:.3rem; padding:.3rem .57rem; border-radius:999px; color:#244c40; background:#e7eee8; font-size:.78rem; font-weight:800; }
-    .coverage-grid.core span { background:rgba(201,237,135,.7); }
-    .visual-note,.resume-note { margin:1rem 0 0; padding:.78rem .9rem; border:1px solid #c9d5cb; border-radius:.86rem; color:#34564a; background:#e7eee8; font-size:.86rem; }
-    .visual-note strong,.resume-note strong { color:var(--deep); }
+    .dose.light,.dose.rest { color:#34564a; background:#e7eee8; border:1px solid #c9d5cb; }
+    .format { display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; padding:.88rem; color:#34564a; background:#e7eee8; border-color:#c9d5cb; }
+    .format div { font-size:.78rem; font-weight:800; line-height:1.25; }
+    .number { display:block; font:700 1.6rem/1.1 Georgia,"Times New Roman",serif; letter-spacing:-.05em; }
+    .format p { grid-column:1/-1; margin:.1rem 0 0; padding-top:.6rem; border-top:1px solid #c9d5cb; color:var(--deep); font-size:.84rem; font-weight:700; }
+    .resume-note { margin:1rem 0 0; padding:.78rem .9rem; border:1px solid #c9d5cb; border-radius:.86rem; color:#34564a; background:#e7eee8; font-size:.86rem; }
+    .resume-note strong { color:var(--deep); }
     .list { display:grid; gap:.85rem; margin-top:1rem; }
     .exercise { overflow:hidden; background:var(--paper); }
     .exercise.optional { border-style:dashed; box-shadow:none; }
@@ -80,14 +72,16 @@
     .form-preview span { position:absolute; right:.5rem; bottom:.5rem; padding:.28rem .5rem; border-radius:.45rem; color:#fff; background:rgba(18,62,52,.9); font-size:.74rem; font-weight:800; }
     .main-muscles { margin:0 1rem .78rem; padding:.72rem; border:1px solid #d5ddd5; border-radius:.72rem; background:#f4f7f1; }
     .main-muscles > p { margin:0 0 .45rem; color:var(--deep); font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-    .muscle-list { display:flex; flex-wrap:wrap; gap:.34rem; }
+    .muscle-list,.links { display:flex; flex-wrap:wrap; gap:.34rem; }
     .muscle-list span { display:inline-flex; align-items:center; padding:.22rem .48rem; border-radius:999px; color:#34564a; background:#e3ece2; font-size:.76rem; font-weight:800; }
+    .links { margin:0 1rem; }
+    .links a { display:inline-flex; align-items:center; min-height:44px; padding:.45rem .65rem; border-radius:.62rem; color:#fff; background:var(--deep); font-size:.8rem; font-weight:800; text-decoration:none; }
     .demo { width:calc(100% - 2rem); margin:0 1rem; }
     .demo + .demo { margin-top:.5rem; }
     .details { margin:.8rem 1rem 0; border-top:1px solid var(--line); color:var(--muted); }
     summary { display:flex; align-items:center; min-height:44px; color:var(--deep); font-size:.9rem; font-weight:800; cursor:pointer; }
-    .details ul,.guide ol,.safety ul,.deploy ol,.abs ul { margin:.1rem 0 .7rem; padding-left:1.2rem; font-size:.88rem; }
-    .details li,.guide li,.safety li,.deploy li,.abs li { margin:.37rem 0; }
+    .details ul,.guide ol,.safety ul,.info ul { margin:.1rem 0 .7rem; padding-left:1.2rem; font-size:.88rem; }
+    .details li,.guide li,.safety li,.info li { margin:.37rem 0; }
     .replace { margin:0 0 .8rem; padding:.62rem .68rem; border-radius:.62rem; color:#45544e; background:#edf2ed; font-size:.84rem; }
     .ladder-rule { margin:0 0 .45rem; color:var(--deep); font-size:.84rem; }
     .steps { margin:0 0 .85rem; padding-left:1.3rem; font-size:.86rem; }
@@ -98,166 +92,245 @@
     .complete span { display:grid; place-items:center; min-width:28px; height:28px; border:1px solid #aac4b2; border-radius:50%; color:transparent; }
     .complete.done { color:#1d5b3c; background:#eef8df; }
     .complete.done span { color:var(--deep); border-color:#9dca60; background:var(--lime); }
-    .guide,.safety,.deploy,.abs,.research { margin-top:1rem; padding:1.05rem; background:var(--paper); }
+    .info,.guide,.safety,.research { margin-top:1rem; padding:1.05rem; background:var(--paper); }
     .guide { border-color:#b7d575; background:#f0f7e6; }
-    .abs { border-color:#c9d5cb; }
     .research { border-color:#c9d5cb; background:#e7eee8; }
     .research .demo { width:auto; margin:.85rem 0 0; }
     .safety { border-color:#e9bfab; background:#fff5ef; }
     .safety .kicker { color:#a64533; }
+    .week { width:100%; margin-top:.7rem; border-collapse:collapse; font-size:.86rem; }
+    .week th,.week td { padding:.45rem .4rem; border-bottom:1px solid var(--line); text-align:left; }
+    .week th { color:var(--deep); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; }
     .setup { margin:.85rem 0 0; padding:.68rem; border-radius:.68rem; color:#5b3a20; background:#fff0d7; font-size:.87rem; }
     .urgent { margin-top:.85rem; padding:.68rem; border:1px solid #e2b19a; border-radius:.68rem; color:#723021; background:#ffe8dc; }
     .urgent summary { color:#723021; }
     .urgent p { margin:0 0 .2rem; font-size:.88rem; }
-    .deploy { color:#40534c; }
     .archive { margin:1.2rem 0 0; color:var(--muted); font-size:.85rem; text-align:center; }
     .archive a { color:var(--moss); font-weight:800; }
-    code { padding:.05rem .25rem; border-radius:.2rem; background:#e9ece8; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.86em; }
-    @media (max-width:390px) { .warning { grid-template-columns:1fr; } .warning a { justify-self:start; } .level { grid-template-columns:1fr 1fr; } .level p { grid-column:1/-1; grid-row:1; } }
+    @media (max-width:390px) { .warning { grid-template-columns:1fr; } .warning a { justify-self:start; } .level { grid-template-columns:1fr 1fr; } .level p { grid-column:1/-1; grid-row:1; } .day { font-size:.75rem; } .day small { font-size:.56rem; letter-spacing:0; } }
+    @media (max-width:340px) { .day small { display:none; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
   </style>
 </head>
 <body>
   <main class="shell">
     <header>
-      <p class="eyebrow">Back-aware core · v2 · Planet Fitness</p>
-      <h1>Core first. Lifts kept.</h1>
-      <p class="muted">A six-day plan that makes your abs and core the priority and keeps barbell squat, bench, and deadlift strong on a minimum dose: <strong>15 minutes treadmill</strong> + <strong>20 minutes strength</strong>.</p>
-      <div class="chips"><span class="chip">6 days / week</span><span class="chip">Core every session</span><span class="chip">Squat · bench · deadlift 1× / week</span><span class="chip">Level-up ladders</span></div>
+      <p class="eyebrow">Long game · v3 · Planet Fitness</p>
+      <h1>Live long. Look sharp.</h1>
+      <p class="muted">Lift to build muscle, train your heart, stay mobile, and protect your back. About <strong>70–95 minutes</strong>, Monday to Saturday, with Sunday off.</p>
+      <div class="chips"><span class="chip">Lift 4× / week</span><span class="chip">Intervals 1×</span><span class="chip">Mobility + balance</span><span class="chip">Back-aware</span></div>
     </header>
 
     <section class="warning" aria-labelledby="disclaimer-title">
-      <div><p class="kicker" id="disclaimer-title">Read before starting</p><p>This is general fitness guidance, not medical care. With active sciatica or an unclear diagnosis, get a clinician or physical therapist’s OK before loaded progression.</p></div>
+      <div><p class="kicker" id="disclaimer-title">Read before starting</p><p>General fitness guidance, not medical care. If leg pain or tingling has come back before, get a physical therapist’s OK before adding weight to squats and deadlifts. No leg symptoms for 2 weeks before going heavier.</p></div>
       <a href="#safety">Safety rules</a>
     </section>
 
     <nav class="days" aria-label="Workout day" id="dayTabs"></nav>
-    <p class="resume-note"><strong>Saved on this device:</strong> Choose the workout you are doing—not the calendar day. Your selected workout, completion marks, and ladder levels will still be here next time.</p>
+    <p class="resume-note"><strong>Saved on this device:</strong> your selected day and ladder levels. Completion marks reset each new day.</p>
     <section class="session" aria-labelledby="dayTitle">
       <div><p class="kicker" id="dayName"></p><h2 id="dayTitle"></h2><p class="muted" id="daySubtitle"></p><span class="dose" id="dayDose"></span></div>
       <div class="count" aria-label="Completed exercise count"><strong id="countNum">0</strong><span>of <span id="countTotal">0</span> moves</span></div>
     </section>
-    <section class="format" aria-label="Time and effort guide"><div><span class="number">15</span><span>min treadmill first</span></div><div><span class="number">20</span><span>min strength + core</span></div><p class="treadmill" id="treadmill"></p><p id="effort"></p></section>
-    <p class="visual-note"><strong>Ladders:</strong> Cards marked with a level are progressions. Start where the card says, and tap <em>Harder</em> only after two green sessions in a row at the top of the range—your level is saved for every day that ladder appears.</p>
+    <section class="format" aria-label="Time and effort guide" id="format"></section>
     <section class="list" id="exerciseList" aria-label="Exercises"></section>
 
-    <section class="card coverage" aria-labelledby="coverage-title"><p class="kicker">Your week at a glance</p><h2 id="coverage-title">Core gets the most work. Everything else is kept.</h2><p class="week-total" id="weekTotal"></p><h3>Core priority · sets per week</h3><div class="coverage-grid core" id="coreWeek" aria-label="Weekly core sets"></div><h3>Kept strong · sets per week</h3><div class="coverage-grid" id="keepWeek" aria-label="Weekly upkeep sets"></div><p>Strength holds on about one heavy session per lift each week, so squat, bench, and deadlift drop to 2–3 work sets at your v1 weights. The time saved goes to direct, progressive ab work, because the big lifts train your back muscles far more than your front abs.</p></section>
+    <section class="card info" aria-labelledby="week-title"><p class="kicker">Your week at a glance</p><h2 id="week-title">Strong, fit, and mobile.</h2>
+      <table class="week">
+        <thead><tr><th>Day</th><th>Focus</th><th>Cardio</th><th>Min</th></tr></thead>
+        <tbody>
+          <tr><td>Mon</td><td>Upper A</td><td>20 easy</td><td>80</td></tr>
+          <tr><td>Tue</td><td>Lower A</td><td>20 easy</td><td>85</td></tr>
+          <tr><td>Wed</td><td>Intervals + mobility</td><td>4 × 4</td><td>70</td></tr>
+          <tr><td>Thu</td><td>Upper B</td><td>20 easy</td><td>80</td></tr>
+          <tr><td>Fri</td><td>Lower B</td><td>15 easy</td><td>80</td></tr>
+          <tr><td>Sat</td><td>Cardio + mobility</td><td>45–60 easy</td><td>80–95</td></tr>
+          <tr><td>Sun</td><td>Rest</td><td>walk</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Chest, back, and shoulders get about 10–13 hard sets a week. Legs get about 20.</li>
+        <li>With warm-ups, cardio adds up to about 180–200 “moderate minutes” a week. Health guidelines ask for 150–300.</li>
+      </ul>
+    </section>
 
-    <section class="card guide"><p class="kicker">Progress deliberately</p><h2>Level up on green days only.</h2><ol><li><strong>Weeks 1–2:</strong> do 2 sets of every core slot at the level shown, with about 3 reps or seconds left. Barbell lifts use your v1 working weights for 3–5 reps.</li><li><strong>Rate each session.</strong> <em>Green:</em> back pain 3/10 or less, back to normal by the next morning, no leg symptoms. <em>Amber:</em> 4–5/10, or a next-morning flare that settles within 24 hours. <em>Red:</em> symptoms spreading down the leg, new numbness, tingling, or weakness, pain above 5/10, or worse for more than a day.</li><li><strong>Two green sessions in a row at the top of the range:</strong> tap <em>Harder</em> on that ladder, or add the smallest load step. Amber: repeat the same dose. Red: stop that exercise, tap <em>Easier</em> for at least a week, and see a clinician if it lasts 1–2 weeks or any numbness or weakness appears.</li><li><strong>Change one thing at a time:</strong> lever, then range, then load, then closeness to failure. Planks get harder, not longer.</li><li><strong>Barbell lifts are on maintenance:</strong> keep the bar weight, not the volume. If 3–5 reps feel like RPE 5 or easier for two weeks, add the smallest plate. Never test a max.</li></ol><p>Amber levels are earned, not scheduled—each one lists its entry ticket on the card. Bending ab work (crunches, knee raises) stays in the last part of the session and never within about an hour of waking.</p></section>
+    <section class="card guide"><p class="kicker">How to progress</p><h2>Add a little, often.</h2><ol>
+      <li><strong>Weeks 1–2:</strong> 2 sets of each move, stopping with 3 reps left. Intervals use 2-minute hard parts.</li>
+      <li><strong>Week 3 on:</strong> the listed sets. Big lifts stop 2–3 reps short; other moves 1–2 short.</li>
+      <li><strong>All sets at the top of the range with clean form?</strong> Add the smallest weight next time.</li>
+      <li><strong>Rate each session.</strong> <em>Green:</em> back pain 3/10 or less, normal by next morning, no leg symptoms. <em>Amber:</em> 4–5/10, or a flare that settles within 24 hours: next time, 1 set less and about 10% less weight. <em>Red:</em> any new leg pain, tingling, numbness or weakness, pain above 5/10, or worse for more than a day: stop the move and all leg work that day. Numbness or weakness: see a clinician within a few days. Pain lasting 1–2 weeks: see one too.</li>
+      <li><strong>Lifts stall for 3 weeks, or you feel worn out?</strong> Take an easy week with half the sets.</li>
+    </ol></section>
 
-    <section class="card abs" aria-labelledby="abs-title"><p class="kicker">Abs are revealed, not just built</p><h2 id="abs-title">The ladders build the muscle. Body fat decides whether it shows.</h2><ul><li>Ab exercise does not burn the fat over your abs—trials of daily ab programs found no extra belly-fat loss. Fat comes off everywhere, in an order your genes choose.</li><li>Rule of thumb only (not lab-validated, and devices disagree): abs usually show somewhere around 10–15% body fat for men and 15–22% for women.</li><li>Lose about 0.5–1% of bodyweight per week (0.5% or less once you are lean). Keeping the deficit near 500 kcal a day or less protects strength and muscle.</li><li>Protein: about 1.6–2.2 g per kg of bodyweight daily (70 kg ≈ 110–155 g), spread over 3–5 meals.</li><li>Sleep 7–8 hours, favor fiber-rich, minimally processed food, keep alcohol low, and build toward 7,000–10,000 steps a day.</li><li>Your 15-minute walk burns roughly 40–180 kcal above rest, depending on speed, incline, and your size—worth doing, and good for your back, but food sets the pace.</li><li>Track the weekly average of your morning weight, your waist once a week, and photos every 2–4 weeks.</li></ul><p class="setup">Check with a registered dietitian first if you have a history of disordered eating, diabetes or kidney disease, take weight-loss medication, or plan a long or aggressive cut.</p></section>
+    <section class="card info"><p class="kicker">Words used here</p><h2>Quick guide.</h2><ul>
+      <li><strong>1A, 1B:</strong> a pair. Do one set of 1A, rest, one set of 1B, rest, and repeat.</li>
+      <li><strong>Ramp-up sets:</strong> a few lighter sets to get ready. They do not count.</li>
+      <li><strong>Brace:</strong> tighten your belly as if someone is about to poke it.</li>
+      <li><strong>Neutral back:</strong> keep your low back’s natural curve.</li>
+      <li><strong>2–3 reps left:</strong> stop when you could still do 2–3 more clean reps.</li>
+      <li><strong>Ladder:</strong> a move with levels. Tap Harder only when you earn it.</li>
+    </ul></section>
 
-    <section class="card safety" id="safety"><p class="kicker">Your guardrails</p><h2>Do not train through nerve symptoms.</h2><ul><li>Stop an exercise for spreading leg pain, tingling, numbness, new weakness, sharp pain, or a clear worsening afterward.</li><li>Bending ab work—crunches, cable crunches, reverse crunches, and knee raises—comes in the last part of the session, after the walk and the neutral-spine work, and never within about an hour of waking, when discs are most sensitive to bending.</li><li>If bending forward makes leg symptoms spread, keep the crunch and knee-raise ladders at their first level and ask a clinician. If arching back does, keep the front-core ladder at the dead-bug levels.</li><li>Core work that tires you comes after squats and deadlifts, never before them.</li><li>Brace moderately and keep breathing during core sets. A brief breath-hold on each barbell rep is fine; skip maxes, failure, and grinding reps.</li><li>Not in this plan: sit-ups, V-ups, Russian twists, toes-to-bar, and standing rollouts.</li><li>Keep the treadmill conversational—no sprints or hard hills—and do not grip the rails.</li></ul><p class="setup"><strong>Your free rack is a good fit:</strong> This plan assumes a real free-barbell rack. Set safety arms before squats, use a reliable spotter or safety setup for bench press, and have an in-club trainer check the setup once. A Smith machine at another facility is not automatically a like-for-like substitute.</p><details class="urgent"><summary>When to seek urgent medical care</summary><p>Seek urgent care for new bladder or bowel changes, saddle/groin numbness, rapidly worsening weakness or foot drop, or symptoms in both legs. Do not treat those as a workout problem.</p></details></section>
+    <section class="card info"><p class="kicker">See the change</p><h2>Check these every 4 weeks.</h2><ul>
+      <li>Waist at the belly button, in the morning. Goal: under half your height.</li>
+      <li>Body weight, as a weekly average.</li>
+      <li>Photos from the front, side, and back, in the same light.</li>
+      <li>Your best sets on squat, bench, and deadlift.</li>
+      <li>How far or fast you go in the 4-minute hard parts.</li>
+      <li>How long you can stand on one leg with eyes closed.</li>
+    </ul><p class="setup">Nothing changed after 8 weeks? Check food and sleep first.</p></section>
 
-    <section class="card research" aria-labelledby="research-title"><p class="kicker">Why v2 looks like this</p><h2 id="research-title">Every choice has a reason.</h2><p>The research behind v2—what builds visible abs, which core exercises suit a sciatica-prone back, and how little lifting keeps your strength—with the studies linked.</p><a class="demo" href="research.html">Read the research summary</a></section>
+    <section class="card info"><p class="kicker">Food and sleep</p><h2>Half of looking sharp happens outside the gym.</h2><ul>
+      <li><strong>Protein:</strong> about 0.7 g per pound of body weight a day. Up to 1 g is fine, and helps when eating less.</li>
+      <li><strong>Waist more than half your height?</strong> Eat about 300–500 calories less a day and lose no more than 0.5–1% of body weight a week. If not, eat enough to slowly get stronger.</li>
+      <li><strong>Mostly:</strong> vegetables, fruit, beans, whole grains, fish, olive oil, nuts. Keep alcohol low.</li>
+      <li><strong>Sleep:</strong> 7–9 hours, with the same bed and wake times.</li>
+      <li><strong>Steps:</strong> 7,000 a day gives a lot of the benefit; aim for 8,000–10,000. Sit less.</li>
+      <li><strong>Doctor:</strong> get blood pressure and cholesterol checked.</li>
+      <li><strong>Abs:</strong> they usually show around 10–15% body fat for men. That is a rough rule, not research.</li>
+    </ul></section>
 
-    <section class="card deploy"><p class="kicker">Use it on your phone</p><h2>GitHub Pages in four steps</h2><ol><li>Create a new GitHub repository.</li><li>Upload <code>index.html</code>, <code>research.html</code>, and <code>v1.html</code> to the repository root.</li><li>Open <strong>Settings → Pages</strong> and deploy from <code>main</code> / root.</li><li>Open the generated link on your phone and choose <strong>Add to Home Screen</strong>.</li></ol><p>These files are self-contained. They use only browser storage for the selected workout, green completion marks, and ladder levels; no account or personal health data is sent anywhere.</p></section>
-    <p class="archive">Looking for the previous plan? <a href="v1.html">Open the archived v1 routine</a>.</p>
+    <section class="card safety" id="safety"><p class="kicker">Your guardrails</p><h2>Do not train through nerve symptoms.</h2><ul>
+      <li>Stop a move for spreading leg pain, tingling, numbness, new weakness, sharp pain, or a clear worsening afterward. New leg symptoms end leg work for the day.</li>
+      <li>Bending ab work (crunches, knee raises) comes late in the session and never within about an hour of waking. The McGill curl-up is not bending work: your back stays still.</li>
+      <li>If bending forward makes leg symptoms spread, stay on the first ab-ladder levels and ask a clinician. If arching back does, stay on dead bugs.</li>
+      <li>Brace and keep breathing. No maxes, no grinding reps.</li>
+      <li>Not in this plan: sit-ups, V-ups, Russian twists, toes-to-bar, and standing rollouts.</li>
+      <li>No sprinting while your back is still touchy. Do intervals on a machine or an incline walk.</li>
+    </ul><p class="setup"><strong>Barbell lifts:</strong> set the safety arms before squats and bench. Pay for 1–2 sessions with a good coach or physical therapist to check your squat and deadlift.</p><details class="urgent"><summary>When to seek urgent medical care</summary><p>Seek urgent care for new bladder or bowel changes, saddle or groin numbness, rapidly worsening weakness or foot drop, symptoms in both legs, or chest pain or fainting during exercise.</p></details></section>
+
+    <section class="card research" aria-labelledby="research-title"><p class="kicker">Why v3 looks like this</p><h2 id="research-title">What helps you live longer.</h2><p>The studies behind each part, with links, and where the evidence is thin.</p><a class="demo" href="research.html">Read the research</a></section>
+
+    <p class="archive">Uses only this browser’s storage; nothing is sent anywhere.<br>Older plans: <a href="v2.html">v2</a> · <a href="v1.html">v1</a></p>
   </main>
 
   <script>
     const source = (id, start) => 'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + start + 's' : '');
     const clip = (id, start) => ({ id:id, source:source(id, start), thumbnail:'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
+    const link = (label, id) => ({ label:label, source:source(id) });
     const use = (base, extra) => Object.assign({}, base, extra);
     const ladderSlot = (key, slot, sets, rest, extra) => Object.assign({ ladder:key, slot:slot, sets:sets, rest:rest }, extra);
+    const move = (id, name, pattern, equipment, sets, rest, video, muscles, cues, replace, extra) => Object.assign({ id:id, name:name, pattern:pattern, equipment:equipment, sets:sets, rest:rest, video:video, muscles:muscles, cues:cues, replace:replace }, extra);
 
-    const lift = {
-      squat: { id:'back-squat', name:'Barbell back squat', group:'Squat', equipment:'Free barbell + rack with safety arms set; a spotter when available', sets:'Ramp-up + 3 × 3–5', workSets:3, rest:'New set every ~3 min', pattern:'Keep strong · squat', video:clip('-bJIpOq-LWk'), muscles:['Quads','Glutes','Adductors','Trunk'], cues:['Ramp up in about 4 minutes: empty bar × 5–8, then ~50% × 5, ~70% × 3, and ~85% × 1–2 of today’s working weight.','Use about the weight you squatted for 4–6 reps in v1, but stop at 3–5 reps with 3–4 clean reps left (RPE 6–7). Keeping the load is what keeps the strength.','Set safety arms first, brace before descending, keep the load over mid-foot, and move smoothly.','Do one face-pull set in each rest. End the set if your back position, control, or symptoms change—no grindy reps.'], replace:'A light box squat after a trainer or clinician confirms the setup.' },
-      facePullSquat: { id:'face-pull-mon', name:'Cable face pull', group:'Upper back', equipment:'Cable rope at upper-chest to eye height', sets:'3 × 12–15', workSets:3, rest:'In the squat rest', pattern:'Keep strong · upper back', video:clip('eTCBSFlCJ_s'), muscles:['Rear shoulders','Mid/lower traps','Rotator cuff'], cues:['Do one set about 45 seconds after each squat set, then rest until the next squat set.','Use a light load and a tall, relaxed posture; pull the rope toward eye level with elbows high but not shrugged.','No leaning back or using the low back to finish the rep.'], replace:'Chest-supported reverse fly machine.' },
-      bench: { id:'flat-bench', name:'Flat barbell bench press', group:'Bench', equipment:'Barbell, flat bench, and a spotter or safety setup', sets:'Ramp-up + 3 × 3–5', workSets:3, rest:'New set every ~2:30–3:00', pattern:'Keep strong · bench', video:clip('CayG6UYqL8g'), muscles:['Chest','Triceps','Front shoulders'], cues:['Ramp up: empty bar × 8, then ~50% × 5, ~70% × 3, and ~85% × 1–2 of today’s working weight.','Keep about your v1 working weight for 3–5 reps with 2–3 clean reps left (RPE 7).','Feet planted, wrists stacked, shoulders set; lower with control and press without bouncing.','Do one chest-supported row set in each rest.'], replace:'Dumbbell floor press if the setup or shoulder position does not feel right.' },
-      rowBench: { id:'chest-row-wed', name:'Chest-supported dumbbell row', group:'Rows', equipment:'Incline bench + two dumbbells, set up next to the rack; chest stays on the pad', sets:'3 × 8–10', workSets:3, rest:'In the bench rest', pattern:'Keep strong · back', video:clip('_b6ch2nIchk', 8), muscles:['Lats','Mid-back','Rear shoulders','Biceps'], cues:['Do one set about a minute after each bench set, then rest until the next bench set.','Keep your chest on the pad; row elbows toward your ribs without lifting your chest or twisting.','Pause briefly at the top, lower slowly, and leave 2–3 reps in reserve.'], replace:'Seated cable row with chest/torso support.' },
-      deadlift: { id:'conventional-deadlift', name:'Conventional barbell deadlift', group:'Deadlift', equipment:'Free barbell + plates on the floor; use only a setup you have already tolerated', sets:'Ramp-up + 2 × 3–5', workSets:2, rest:'New set every ~3 min', pattern:'Keep strong · hinge', video:clip('Z6gcRfPNcZo'), muscles:['Glutes','Hamstrings','Upper back','Grip'], cues:['Ramp up: ~40–50% × 5, ~70% × 3, and ~85% × 1 of today’s working weight.','Keep about your v1 working weight for 3–5 reps with 3–4 clean reps left (RPE 6–7). Two work sets are enough to hold your strength.','Set up with the bar over mid-foot, brace before taking the slack out, push the floor away, and keep the bar close.','Do the seated dumbbell press in the rest—no grip or back work between deadlift sets.'], replace:'Bar-from-blocks deadlift after a trainer or clinician sets the height; a Smith deadlift is not equivalent.' },
-      pressDeadlift: { id:'seated-db-press', name:'Back-supported seated dumbbell press', group:'Shoulders', equipment:'Upright bench with back support + two dumbbells from the rack', sets:'2 × 6–10', workSets:2, rest:'In the deadlift rest', pattern:'Keep strong · shoulders', video:clip('E9ShwbwZ1zw'), muscles:['Shoulders','Triceps','Upper chest'], cues:['Do one set about a minute after each deadlift work set; take the dumbbells from the rack, not the floor.','Set the backrest upright and keep your ribs down against the pad; press without leaning back or forcing range.','Leave 2–3 reps in reserve, and stop if shoulder or nerve symptoms appear.'], replace:'Machine shoulder press with a backrest and a pain-free range.' },
-      pullup: { id:'assisted-pullup', name:'Assisted / neutral-grip pull-up', group:'Pull-ups', equipment:'Assisted pull-up machine; choose neutral grips if available', sets:'2 × 5–8', workSets:2, rest:'Then 1B', pattern:'Keep strong · vertical pull', video:clip('I3Tq13KAAZw'), muscles:['Lats','Upper back','Biceps'], cues:['Same pair as v1: pull-up set → dip set → 75–90 seconds rest.','Keep the assistance you used in v1; draw your shoulders down, then pull elbows to ribs.','No swinging or kicking; finish with 2–3 clean reps left.'], replace:'Neutral-grip lat pulldown.' },
-      dip: { id:'assisted-dip', name:'Assisted / controlled low-depth dip', group:'Dips', equipment:'Assisted dip station or stable parallel bars', sets:'2 × 6–10', workSets:2, rest:'75–90 sec rest after the pair', pattern:'Keep strong · chest + triceps', video:clip('2z8JmcrW-As', 8), muscles:['Chest','Triceps','Front shoulders'], cues:['Second half of the pair: pull-up set → dip set → 75–90 seconds rest.','Hands just outside shoulder width, ribs stacked, shoulders down; lower only to a shoulder-comfortable depth.','Stop for shoulder pinching, radiating symptoms, tingling/numbness, or back compensation—never to failure.'], replace:'Back-supported machine chest press with a pain-free range.' },
-      inclineDb: { id:'incline-db-press', name:'Back-supported incline dumbbell press', group:'Chest', equipment:'Incline bench with a locked backrest + two dumbbells', sets:'2 × 8–10', workSets:2, rest:'Then 2B', pattern:'Keep strong · chest', video:clip('4eusnSBHniE'), muscles:['Upper chest','Triceps','Front shoulders'], cues:['Set a modest incline and keep your upper back on the pad throughout.','Feet planted, wrists stacked, ribs down; lower with control.','Stop 2–3 reps before a grind, shoulder pain, or symptom change.'], replace:'Machine chest press with a backrest and a pain-free range.' },
-      hammer: { id:'hammer-curl', name:'Dumbbell hammer curl', group:'Arms + grip', equipment:'Two light dumbbells; stand tall or sit with back support', sets:'2 × 8–12', workSets:2, rest:'60 sec rest after the pair', pattern:'Keep strong · arms', video:clip('CFBZ4jN1CMI'), muscles:['Biceps','Brachialis','Forearms'], cues:['Neutral thumb-up grip, elbows close to your ribs.','No swinging, leaning back, or turning it into a full-body lift.','Lower slowly and leave 1–2 clean reps in reserve.'], replace:'Seated hammer curl with back support.' },
-      reverseWrist: { id:'reverse-wrist-curl', name:'Supported reverse wrist curl', group:'Arms + grip', equipment:'Very light dumbbell(s); forearms supported on a bench or thighs', sets:'2 × 12–15', workSets:2, rest:'Then 3B', pattern:'Keep strong · forearms', video:clip('2WP49wiI2vg'), muscles:['Wrist extensors','Brachioradialis','Finger extensors'], cues:['Sit with forearms fully supported and wrists just beyond the edge.','Palms down and elbows still; make a small, smooth wrist-only lift.','Lower slowly; stop for wrist or elbow pain, tingling, or numbness.'], replace:'A shorter pain-free range, or skip it if wrists or elbows are irritated.' },
-      behindBackWrist: { id:'behind-back-wrist-curl', name:'Standing behind-the-back wrist curl', group:'Arms + grip', equipment:'Light short bar or two light dumbbells, picked up from a waist-height shelf', sets:'2 × 12–15', workSets:2, rest:'45 sec rest after the pair', pattern:'Keep strong · forearms', video:clip('BhnIBEZxseo'), muscles:['Wrist flexors','Finger flexors','Forearms'], cues:['Stand tall with arms straight and the load behind your hips; set up from a shelf rather than the floor.','Keep elbows still and shoulders relaxed; curl only at the wrists.','Slow reps with a light load; stop for pain, slipping, or any posture change.'], replace:'Supported palms-up wrist curl with a very light load.' },
-      facePullSat: { id:'face-pull-sat', name:'Cable face pull', group:'Upper back', equipment:'Cable rope at upper-chest to eye height', sets:'2 × 12–15', workSets:2, rest:'60 sec rest after the pair', pattern:'Keep strong · upper back', video:clip('eTCBSFlCJ_s'), muscles:['Rear shoulders','Mid/lower traps','Rotator cuff'], cues:['Pair it with the carry: carry set → face-pull set → 60 seconds rest.','Use a light load and a tall, relaxed posture; pull toward eye level with elbows high but not shrugged.','No leaning back or using the low back to finish the rep.'], replace:'Chest-supported reverse fly machine.' }
+    const bigThree = ['McGill curl-up: 5 holds of 8–10 seconds. Your low back stays still; it is not a crunch.','Side plank (knees or feet): 3 holds of 10 seconds per side.','Bird dog: 5 per side, 8-second holds.'];
+    const bigThreeLinks = [link('Curl-up','94ELAe3dtIg'), link('Side plank','y_WW7_c4O8k'), link('Bird dog','ZdAHe9_HeEw')];
+
+    const warm = {
+      upper: move('warm-upper', 'Warm-up: back + shoulders', 'Warm-up · about 10 min', 'Any cardio machine + floor mat', '1 round', 'Then ramp-up sets', clip('94ELAe3dtIg'), ['Trunk','Shoulders','Upper back'], ['5 minutes easy on the elliptical, bike, or treadmill.'].concat(bigThree, ['Open book: 6 per side. Wall slides: 10.','Then 2–3 lighter ramp-up sets of your first lift (counted in lifting time).']), '', { links:bigThreeLinks.concat([link('Open book','YMswmjk7Qj4'), link('Wall slides','oMSVe7PWJ3o')]) }),
+      lower: move('warm-lower', 'Warm-up: back + hips', 'Warm-up · about 10 min', 'Any cardio machine + floor mat', '1 round', 'Then ramp-up sets', clip('ZdAHe9_HeEw'), ['Trunk','Hips','Ankles'], ['5 minutes easy on the elliptical, bike, or treadmill.'].concat(bigThree, ['Knee-to-wall ankle rocks: 10 per side. 90/90 hip switches: 6 per side.','Then 2–3 lighter ramp-up sets of your first lift (counted in lifting time).']), '', { links:bigThreeLinks.concat([link('Ankle rocks','ElrpduJn92Y'), link('90/90 hips','Y-L0s5uSQ-E')]) })
     };
 
-    const core = {
-      deadBug: { id:'dead-bug-brace', name:'Dead bug', group:'Brace practice', light:'green', equipment:'Floor mat', sets:'3 × 6–8 / side', workSets:3, rest:'45 sec rest after the pair', pattern:'Core · brace practice', video:clip('bxn9FBrt4-A'), muscles:['Deep abdominals','Rectus abdominis','Hip flexors'], cues:['Easy brace practice after the deadlifts—slow, quiet, and well short of fatigue.','Exhale with a moderate brace and keep your ribs stacked over your pelvis.','Shorten the reach the moment your low back starts to arch.'], replace:'Bird dog with a shorter reach.' },
-      curlUp: { id:'curl-up-light', name:'McGill curl-up', group:'Back care (light)', light:'green', equipment:'Floor mat', sets:'2 rounds × 5 holds (8–10 sec)', workSets:2, rest:'Straight into 1B', pattern:'Back care · light circuit', video:clip('94ELAe3dtIg'), muscles:['Rectus abdominis','Obliques'], cues:['One knee bent, one leg straight, hands under the small of your back to keep its natural curve.','Lift your head and shoulders just off the floor as one unit and hold 8–10 seconds while breathing.','Easy effort—this is practice for the brace, not a workout.'], replace:'Dead bug with bent knees.' },
-      sidePlank: { id:'side-plank-light', name:'Side plank, short holds', group:'Back care (light)', light:'green', equipment:'Floor mat; knees or feet, whichever is easy today', sets:'2 rounds × 3 holds (10 sec) / side', workSets:2, rest:'Straight into 1C', pattern:'Back care · light circuit', video:clip('y_WW7_c4O8k'), muscles:['Obliques','Quadratus lumborum','Glute medius'], cues:['Elbow under shoulder; use the knee or foot version that feels easy today.','Hold 10 seconds, take a breath or two, and repeat; then switch sides.','Short holds keep the tension high without the fatigue.'], replace:'Dead bug with both feet closer to the floor.' },
-      birdDog: { id:'bird-dog-light', name:'Bird dog', group:'Back care (light)', light:'green', equipment:'Floor mat', sets:'2 rounds × 5 / side (8–10-sec holds)', workSets:2, rest:'60 sec, then repeat 1A–1C', pattern:'Back care · light circuit', video:clip('ZdAHe9_HeEw'), muscles:['Deep core','Glutes','Spinal stabilizers'], cues:['Hands under shoulders, knees under hips; brace lightly.','Reach one arm and the opposite leg long and hold 8–10 seconds without the pelvis rotating.','Reach long, not high—never arch into a “superman.”'], replace:'Leg-only bird dog with both hands on the floor.' }
+    const lift = {
+      squat: move('back-squat', 'Barbell back squat', 'Big lift · squat', 'Free barbell + rack with safety arms', 'Ramp-up + 3 × 5–8', 'Rest 2–3 min', clip('-bJIpOq-LWk'), ['Quads','Glutes','Adductors','Trunk'], ['Set the safety arms just below your lowest depth. Practice bailing with the empty bar.','Start at your current weight. Add weight only after 2 green sessions.','Brace, then go as deep as you can with a neutral back and no symptoms.','Lower under control, stand up fast, and stop with 2–3 clean reps left.'], 'Leg press for the day if your back complains.'),
+      bench: move('flat-bench', 'Flat barbell bench press', 'Big lift · press', 'Barbell bench, or Smith machine, with safety arms', 'Ramp-up + 3 × 5–8', 'Rest 2–3 min', clip('CayG6UYqL8g'), ['Chest','Triceps','Front shoulders'], ['Never bench without safety arms or a spotter.','Feet planted, wrists stacked, shoulder blades back.','Lower with control, press up fast, no bouncing.','Stop with 2–3 clean reps left. Do a row set in each rest.'], 'Dumbbell bench press.'),
+      deadlift: move('conventional-deadlift', 'Conventional deadlift', 'Big lift · hinge', 'Barbell + plates on the floor', 'Ramp-up + 3 × 3–5', 'Rest 3 min', clip('Z6gcRfPNcZo'), ['Glutes','Hamstrings','Upper back','Grip'], ['Start at your current weight. Add weight only after 2 green sessions.','Bar over mid-foot. Brace, pull the slack out, push the floor away.','Keep the bar close and your back neutral. Reset every rep.','Stop with 2–3 clean reps left. Never test a max.'], 'Deadlift from blocks or raised plates, with a coach or physical therapist setting the height.'),
+      row: move('chest-row', 'Chest-supported dumbbell row', 'Pull · back', 'Incline bench + two dumbbells', '3 × 8–10', 'In the bench rest', clip('_b6ch2nIchk', 8), ['Lats','Mid-back','Biceps'], ['Chest stays on the pad.','Pull elbows toward your ribs; pause at the top.','Lower slowly to a full stretch.'], 'Seated cable row.'),
+      pulldown: move('lat-pulldown', 'Lat pulldown', 'Pull · back width', 'Lat pulldown machine, neutral grip if possible', '3 × 8–12', 'Then 2B', clip('JGeRYIZdojU'), ['Lats','Upper back','Biceps'], ['Chest tall. Pull elbows down toward your ribs.','Let the arms reach all the way up each rep.','No leaning far back.'], 'Assisted pull-up.'),
+      incline: move('incline-db-press', 'Incline dumbbell press', 'Press · upper chest', 'Incline bench + dumbbells', '4 × 8–12', '60–90 sec', clip('4eusnSBHniE'), ['Upper chest','Triceps','Front shoulders'], ['Modest incline, upper back on the pad.','Lower to a deep, comfortable stretch.','Press with feet planted and ribs down.'], 'Machine chest press.'),
+      lateral: move('db-lateral-raise', 'Dumbbell lateral raise', 'Shoulders · width', 'Light dumbbells', '4 × 12–20', 'Then 3B', clip('XPPfnSEATJA'), ['Side shoulders'], ['Lead with your elbows to shoulder height.','No swinging or shrugging.','Lower slowly.'], 'Machine lateral raise.'),
+      overhead: move('overhead-triceps', 'Overhead cable triceps extension', 'Arms · triceps', 'Cable + rope', '3 × 10–15', '60 sec after the pair', clip('1u18yJELsh0'), ['Triceps'], ['Face away from the cable, elbows up beside your head.','Get a deep stretch, then straighten fully.','Ribs down; do not arch your back.'], 'Seated dumbbell overhead extension with back support.'),
+      inclineCurl: move('incline-curl', 'Incline dumbbell curl', 'Arms · biceps', 'Incline bench + dumbbells', '3 × 8–12', '60 sec', clip('aTYlqC_JacQ'), ['Biceps'], ['Lie back and let your arms hang behind your body.','Curl without moving your elbows forward.','Lower all the way, slowly.'], 'Cable curl.'),
+      shoulderPress: move('db-shoulder-press', 'Seated dumbbell shoulder press', 'Press · shoulders', 'Upright bench with back support + dumbbells', '3 × 6–10', 'Then 1B', clip('E9ShwbwZ1zw'), ['Shoulders','Triceps'], ['Back on the pad, ribs down.','Lower to about ear level, press up fast.','Stop with 1–2 reps left.'], 'Machine shoulder press.'),
+      pullup: move('assisted-pullup', 'Assisted pull-up', 'Pull · vertical', 'Assisted pull-up machine, neutral grip', '3 × 6–10', '90 sec after the pair', clip('I3Tq13KAAZw'), ['Lats','Upper back','Biceps'], ['Start from a full hang, shoulders down first.','Pull elbows to ribs. No kicking.','Use less help as you get stronger.'], 'Lat pulldown.'),
+      cableRow: move('cable-row', 'Seated cable row', 'Pull · mid-back', 'Cable row station', '3 × 8–12', 'Then 2B', clip('vwHG9Jfu4sw'), ['Mid-back','Lats','Biceps'], ['Sit tall. Do not rock your torso.','Pull to your lower ribs and squeeze.','Reach forward slowly for a full stretch.'], 'Chest-supported row machine.'),
+      dip: move('assisted-dip', 'Assisted dip', 'Press · chest + triceps', 'Assisted dip station', '3 × 6–10', '90 sec after the pair', clip('2z8JmcrW-As', 8), ['Chest','Triceps','Front shoulders'], ['Shoulders down, slight forward lean.','Only go as deep as your shoulders like.','Stop for shoulder pinching.'], 'Machine chest press.', { altVideo:{ label:'machine chest press', source:source('lRo9zZ7EwpM') } }),
+      cableLateral: move('cable-lateral-raise', 'Cable lateral raise', 'Shoulders · width', 'Cable, low pulley', '4 × 12–20', 'Then 3B', clip('2OMbdPF7mz4'), ['Side shoulders'], ['Stand side-on; raise to shoulder height.','Smooth, no swinging.','Same reps on both arms.'], 'Dumbbell lateral raise.'),
+      reverseFly: move('reverse-pec-deck', 'Reverse pec deck', 'Shoulders · rear', 'Pec deck set for rear delts', '2 × 12–20', '60 sec after the pair', clip('6yMdhi2DVao'), ['Rear shoulders','Mid traps'], ['Chest on the pad, arms slightly bent.','Open wide without shrugging.','Pause, then return slowly.'], 'Cable face pull.'),
+      hammer: move('hammer-curl', 'Dumbbell hammer curl', 'Arms · grip', 'Two dumbbells', '3 × 8–12', '60 sec', clip('CFBZ4jN1CMI'), ['Biceps','Forearms'], ['Thumbs up, elbows by your sides.','No swinging.','Lower slowly.'], 'Rope hammer curl on the cable.'),
+      rdl: move('db-rdl', 'Dumbbell Romanian deadlift', 'Legs · hamstrings', 'Two dumbbells', '3 × 8–10', '90 sec', clip('F5ZGAP-ZMaI'), ['Hamstrings','Glutes','Trunk'], ['Weeks 1–4: 2 light sets.','Soft knees. Push your hips back, weights close, back neutral.','Stop the set when your back position changes.','Stop at a hamstring stretch. Stop for any leg tingling.'], 'Back-extension machine with a pain-free range.'),
+      legPress: move('leg-press', 'Leg press', 'Legs · quads', 'Leg press machine', '3 × 10–12', 'Then 2B', clip('cDGOn-yfKJA'), ['Quads','Glutes'], ['Keep your low back and hips on the pad at the bottom.','Go deep only while your tailbone stays down.','Do not lock your knees hard.'], 'Hack squat or Smith squat.'),
+      standCalf: move('standing-calf', 'Standing calf raise', 'Legs · calves', 'Calf raise machine or Smith + step', '3 × 10–15', '60 sec after the pair', clip('ffCkIkBODC4'), ['Calves'], ['Full stretch at the bottom, pause 1 second.','Rise all the way up.','No bouncing.'], 'Calf raise on the leg press.'),
+      legCurl: move('seated-leg-curl', 'Seated leg curl', 'Legs · hamstrings', 'Seated leg curl machine', '4 × 10–15', 'Then 4B', clip('_2Kd0d-JEUM'), ['Hamstrings'], ['Line the machine pivot up with your knee.','Curl fully, return slowly.','Leg pain or tingling: stop this move for the day.'], 'Lying leg curl, if the seat feels awkward and your legs feel fine.', { altVideo:{ label:'lying leg curl', source:source('lUH80pneL5w') } }),
+      split: move('split-squat', 'Split squat', 'Legs · one side', 'Rail or post to hold + dumbbells', '3 × 8–10 / side', '90 sec', clip('C3UGTxApK-w'), ['Quads','Glutes','Balance'], ['Weeks 1–4: hold on, both feet on the floor.','Then put the back foot on a bench (Bulgarian).','Front foot flat, torso tall, drive up through it.'], 'Single-leg leg press.', { altVideo:{ label:'Bulgarian split squat', source:source('hbw7hdyOpq0') } }),
+      glute: move('glute-drive', 'Glute drive', 'Legs · glutes', 'Glute drive machine, if your club has one', '2 × 8–12', 'Then 3B', clip('CNgysDAPZ8Q'), ['Glutes','Hamstrings'], ['Chin tucked, ribs down.','Squeeze your glutes at the top.','Do not arch your low back.'], 'Dumbbell glute bridge.', { altVideo:{ label:'dumbbell glute bridge', source:source('E6VLOEz7tWE') } }),
+      legExt: move('leg-extension', 'Leg extension', 'Legs · quads', 'Leg extension machine', '2 × 12–15', '60 sec after the pair', clip('4ZDm5EbiFI8'), ['Quads'], ['Line the pivot up with your knee.','Straighten, pause, lower slowly.','Stop for knee pain.'], 'Step-up with a dumbbell.'),
+      seatedCalf: move('seated-calf', 'Seated calf raise', 'Legs · calves', 'Seated calf machine, or dumbbell on knees', '3 × 12–15', 'Then 4B', clip('3ZRe_QpvRPg'), ['Calves'], ['Deep stretch, pause.','Rise all the way.','Slow reps.'], 'Standing calf raise.')
+    };
+
+    const extra = {
+      easy: move('easy-cardio', 'Easy cardio (Zone 2)', 'Heart · easy', 'Incline walk, elliptical, stair climber, or bike', '20 min', 'After lifting', clip('1RqY5EYOM0k'), ['Heart','Lungs'], ['You can talk in full sentences: about 3–4 out of 10 effort.','Pick the machine your back likes best.','Do not hold the treadmill rails.'], 'A brisk walk outside.'),
+      intervals: move('intervals-4x4', '4 × 4 intervals', 'Heart · VO2max', 'Elliptical, incline walk, bike, or arc trainer', '4 rounds × 4 min', '3 min easy between', clip('aR6tk20wz_4'), ['Heart','Lungs','Legs'], ['10 minutes easy warm-up.','4 minutes hard: you can only say a few words (8–9 out of 10).','3 minutes easy. Do 4 rounds, then 5 minutes cool-down.','Weeks 1–2: make the hard parts 2 minutes.','Stop if back or leg symptoms start.'], 'Any machine that lets you push hard without pain.'),
+      mobility: move('mobility-flow', 'Mobility flow', 'Mobility · 15–20 min', 'Floor mat, bench, assisted pull-up bar', '1–2 rounds', 'Move calmly', clip('d9pOjXCKGN8'), ['Hips','Ankles','Upper back','Shoulders'], ['Couch stretch: 45 seconds per side.','90/90 hip switches: 6 per side.','Adductor rock-back: 8 per side.','Knee-to-wall ankle: 10 per side.','Open book: 6 per side. Wall slides: 10.','Dead hang (feet helping if needed): 20–30 seconds.','Week 3 on: do 2 rounds.','In the couch stretch, tuck your tailbone and keep ribs down.','Stop for any back or leg symptoms.'], '', { links:[link('Couch stretch','d9pOjXCKGN8'), link('90/90 hips','Y-L0s5uSQ-E'), link('Rock-back','EfoutrDC5tY'), link('Ankle','ElrpduJn92Y'), link('Open book','YMswmjk7Qj4'), link('Wall slides','oMSVe7PWJ3o'), link('Dead hang','0HBhuaD_S7M')] }),
+      nerve: move('nerve-slider', 'Sciatic nerve slider', 'Back care · optional', 'Sit on a bench', '2 × 10 / side', 'Easy and smooth', clip('b38CzZ65bEI'), ['Sciatic nerve'], ['Only on days with no leg symptoms. Best learned from a physical therapist.','Sit tall. Straighten one knee while you look up.','Bend it back while you look down. No holding.','Gentle only. Stop if tingling starts.'], 'Skip it.'),
+      pogo: move('pogo-hops', 'Pogo hops', 'Power · bones', 'Open floor', '2 × 20', '45 sec', clip('j0nl5dWuqN4'), ['Calves','Feet','Bones'], ['Small, quick hops on the balls of your feet.','Land soft and quiet; knees a little bent.','Weeks 1–2: 2 × 10. Skip on any back or leg symptom day.','Gym bans jumping? Do fast calf raises.'], 'Fast calf raises.'),
+      taps: move('shoulder-taps', 'Plank shoulder taps', 'Core · anti-twist', 'Floor mat', '3 × 6–10 / side', '60 sec after the pair', clip('3u8LYnuKkko'), ['Obliques','Deep abdominals','Shoulders'], ['Push-up position, feet wide. Knees down is fine to start.','Tap the other shoulder without letting your hips turn.','Go slow. Stop before your low back sags.','Too easy? Bring your feet closer.'], 'Suitcase carry.'),
+      balance: move('one-leg-balance', 'One-leg balance', 'Balance', 'Near a rail or wall', '3 × 30 sec / side', 'Switch sides', clip('nLHy38nxMmY'), ['Feet','Hips','Trunk'], ['Stand on one leg, hips level.','When easy, close your eyes.','Touch the rail whenever you need to.'], 'Heel-to-toe stand.'),
+      jumps: move('squat-jump', 'Small squat jumps', 'Power · jump', 'Open floor', '3 × 5', '60 sec', clip('5xv0DKqe5XQ'), ['Quads','Glutes','Calves'], ['Earn it: 4 weeks of pogo hops with no symptoms.','Quarter squat, small jump, land soft and still.','Reset before each rep. Quality, not tiredness.','Gym bans jumping? Skip this.'], 'Pogo hops.', { light:'amber' })
     };
 
     const ladders = {
-      front: { name:'Front-core ladder', group:'Anti-extension', start:2, steps:[
-        { name:'Dead bug', light:'green', equipment:'Floor mat', reps:'6–8 / side', video:clip('bxn9FBrt4-A'), muscles:['Deep abdominals','Rectus abdominis','Hip flexors'], cues:['Lie on your back, knees over hips, arms to the ceiling; exhale and brace so your low back stays quiet.','Slowly reach one arm back and the opposite leg out, return, and switch sides.','Shorten the reach the moment your back starts to arch.'], easier:'Keep both feet closer to the floor and move only the arms.' },
-        { name:'Long-lever dead bug', light:'green', equipment:'Floor mat', reps:'6–8 / side', video:clip('E-e0Z6tdRGA'), muscles:['Rectus abdominis','Deep abdominals','Obliques','Hip flexors'], cues:['Same setup as the dead bug, but straighten the moving leg until it hovers just above the floor.','Move slowly—about 3 seconds out, 2 seconds back—and keep breathing behind the brace.','If the low back lifts or you feel it in your back, bend the knee more.'] },
-        { name:'Front plank', light:'green', equipment:'Floor mat', reps:'20–40 sec', video:clip('mwlp75MS6Rg'), muscles:['Rectus abdominis','Obliques','Shoulders'], cues:['Forearms under shoulders, legs straight, a straight line from heels to head.','Squeeze your glutes and keep your ribs down; breathe behind a moderate brace.','End the set before the hips sag or your back takes over. Past 40 seconds, move up a level instead of holding longer.'] },
-        { name:'Hard-style (RKC) plank', light:'amber', earn:'3 × 40-sec front planks feel easy and your last two sessions were green.', equipment:'Floor mat', reps:'10–20 sec of max tension', video:clip('6TKktamzq4o'), muscles:['Rectus abdominis','Obliques','Glutes','Quads'], cues:['Forearm plank with elbows a little ahead of your shoulders and feet hip-width.','Tuck the pelvis slightly, squeeze glutes and thighs hard, and pull your elbows toward your toes.','Breathe shallowly behind the brace and end the set when tension or the hip line slips. Harder, not longer.'] },
-        { name:'Body saw', light:'amber', earn:'Hard-style planks feel solid for 3 × 20 sec, with 2+ weeks of green sessions.', equipment:'Sliders, a towel on a smooth floor, or TRX straps', reps:'6–10', video:clip('8gUxEwZzVyg'), altVideo:{ label:'TRX body saw', source:source('R8QwySflzLQ') }, muscles:['Rectus abdominis','Obliques','Shoulders'], cues:['Forearm plank with your feet on sliders, a towel, or in TRX straps; squeeze glutes and tuck the pelvis slightly.','Rock your body back a few inches from the shoulders, then pull forward—short range first.','Stop each rep before the low back sags. In lab testing this was one of the most spine-sparing hard ab exercises.'] },
-        { name:'Kneeling rollout to mid-range', light:'amber', earn:'Body saws feel controlled for 3 × 10, with 4+ weeks of green sessions. Standing rollouts are not part of this plan.', equipment:'Ab wheel, or a loaded barbell with round plates; a stability-ball rollout is the easier stand-in', reps:'6–10', video:clip('KK8M2nVM0Gs'), altVideo:{ label:'stability-ball rollout', source:source('nEMqDN1qLIw') }, muscles:['Rectus abdominis','Obliques','Lats'], cues:['Kneel on a pad; brace and tuck the pelvis slightly before you roll.','Roll only as far as your body stays one straight line from knees to shoulders—use a wall to stop the wheel at first.','Pull back with your abs, not by folding at the hips. Extend the range only after weeks of green sessions.'] }
+      front: { name:'Front-core ladder', start:2, steps:[
+        { name:'Dead bug', light:'green', equipment:'Floor mat', reps:'6–8 / side', video:clip('bxn9FBrt4-A'), muscles:['Deep abdominals','Six-pack','Hip flexors'], cues:['Lie on your back, knees over hips, arms to the ceiling; exhale and brace.','Slowly reach one arm back and the opposite leg out, then switch.','Shorten the reach the moment your back starts to arch.'], easier:'Keep both feet close to the floor and move only the arms.' },
+        { name:'Long-lever dead bug', light:'green', equipment:'Floor mat', reps:'6–8 / side', video:clip('E-e0Z6tdRGA'), muscles:['Six-pack','Deep abdominals','Obliques'], cues:['Straighten the moving leg until it hovers above the floor.','About 3 seconds out, 2 seconds back, keep breathing.','If your low back lifts, bend the knee more.'] },
+        { name:'Front plank', light:'green', equipment:'Floor mat', reps:'20–40 sec', video:clip('mwlp75MS6Rg'), muscles:['Six-pack','Obliques','Shoulders'], cues:['Forearms under shoulders, straight line from heels to head.','Squeeze glutes, ribs down, breathe.','Past 40 seconds, move up a level.'] },
+        { name:'Hard-style plank', light:'amber', earn:'3 × 40-second front planks feel easy with green sessions.', equipment:'Floor mat', reps:'10–20 sec max tension', video:clip('6TKktamzq4o'), muscles:['Six-pack','Obliques','Glutes','Quads'], cues:['Elbows slightly ahead of shoulders.','Tuck your pelvis, squeeze everything, pull elbows toward toes.','End when tension or your hip line slips.'] },
+        { name:'Body saw', light:'amber', earn:'3 × 20-second hard-style planks feel solid for 2+ green weeks.', equipment:'A towel, your own sliders, or TRX if your club has it', reps:'6–10', video:clip('8gUxEwZzVyg'), altVideo:{ label:'TRX body saw', source:source('R8QwySflzLQ') }, muscles:['Six-pack','Obliques','Shoulders'], cues:['Forearm plank with feet on sliders.','Rock back a few inches from the shoulders, then forward.','Stop before your low back sags.'] },
+        { name:'Kneeling ab-wheel rollout to mid-range', light:'amber', earn:'3 × 10 controlled body saws with 4+ green weeks.', equipment:'Stability ball, or your own ab wheel', reps:'6–10', video:clip('KK8M2nVM0Gs'), altVideo:{ label:'stability-ball rollout', source:source('nEMqDN1qLIw') }, muscles:['Six-pack','Obliques','Lats'], cues:['Brace and tuck before you roll.','Roll only as far as you stay one straight line.','Pull back with your abs.'] }
       ]},
-      crunch: { name:'Crunch ladder', group:'Abs · crunch', start:1, steps:[
-        { name:'McGill curl-up', light:'green', equipment:'Floor mat', reps:'5–6 holds (8–10 sec)', video:clip('94ELAe3dtIg'), muscles:['Rectus abdominis','Obliques'], cues:['One knee bent, one leg straight, hands under the small of your back to keep its natural curve.','Brace, then lift your head and shoulders just off the floor as one unit—no chin tuck, no flattening the low back.','Hold 8–10 seconds while breathing, lower, and repeat; switch the bent leg halfway.'], easier:'Lift only your head off the floor, or swap in a dead bug.' },
-        { name:'Short-range floor crunch', light:'amber', earn:'2–3 weeks of green sessions on curl-ups, and never within an hour of waking.', equipment:'Floor mat', reps:'10–15', video:clip('NnVhqMQRvmM'), muscles:['Rectus abdominis','Obliques'], cues:['Knees bent, feet flat, arms crossed on your chest.','Curl your ribs toward your pelvis until your shoulder blades clear the floor; pause 1 second and lower slowly.','Short range only—this is not a sit-up. Stop for any leg symptoms and drop back to curl-ups.'] },
-        { name:'Kneeling cable crunch', light:'amber', earn:'2–3 weeks of green sessions on floor crunches. Keep it late in the session, never within an hour of waking.', equipment:'Cable tower + rope (or the seated ab-crunch machine)', reps:'8–15', video:clip('6GMKPQVERzw'), altVideo:{ label:'Planet Fitness ab-machine', source:source('Q6ISUZhkBHk') }, muscles:['Rectus abdominis','Obliques'], cues:['Kneel facing the cable with the rope beside your head; keep your hips stacked over your knees.','Curl your ribs toward your pelvis—crunch the spine, do not hinge at the hips—squeeze 1 second, and return slowly to tall.','Use a load you can lift 8–15 times with 1–3 reps left; add weight only after two green sessions at 15 reps.'] }
+      crunch: { name:'Crunch ladder', start:1, steps:[
+        { name:'McGill curl-up', light:'green', equipment:'Floor mat', reps:'5–6 holds (8–10 sec)', video:clip('94ELAe3dtIg'), muscles:['Six-pack','Obliques'], cues:['One knee bent, hands under your low back.','Lift head and shoulders just off the floor as one unit.','Hold while breathing; swap legs halfway.'], easier:'Lift only your head, or do a dead bug.' },
+        { name:'Short-range floor crunch', light:'amber', earn:'2–3 green weeks of curl-ups; never within an hour of waking.', equipment:'Floor mat', reps:'10–15', video:clip('NnVhqMQRvmM'), muscles:['Six-pack','Obliques'], cues:['Curl ribs toward pelvis until shoulder blades clear the floor.','Pause 1 second, lower slowly.','Not a sit-up. Stop for any leg symptom.'] },
+        { name:'Kneeling cable crunch', light:'amber', earn:'2–3 green weeks of floor crunches.', equipment:'Cable + rope, or ab-crunch machine', reps:'8–15', video:clip('6GMKPQVERzw'), altVideo:{ label:'Planet Fitness ab machine', source:source('Q6ISUZhkBHk') }, muscles:['Six-pack','Obliques'], cues:['Kneel with the rope beside your head, hips still.','Curl your ribs to your pelvis; squeeze 1 second.','Add weight after two green sessions at 15.'] }
       ]},
-      knee: { name:'Knee-raise ladder', group:'Abs · knee raise', start:2, steps:[
-        { name:'Reverse crunch, small range', light:'amber', equipment:'Floor mat or flat bench', reps:'8–12', video:clip('XY8KzdDcMFg'), muscles:['Rectus abdominis (lower)','Obliques','Hip flexors'], cues:['Lie on your back with hips and knees bent about 90° and arms by your sides.','Curl your pelvis a few inches off the floor with your lower abs, then lower slowly.','Keep the range small and slow—no swinging the legs or rolling onto your upper back.'], easier:'Swap in a dead bug until bending movements feel calm.' },
-        { name:'Captain’s-chair knee raise + pelvic tuck', light:'amber', equipment:'Captain’s chair / knee-raise station', reps:'6–10', video:clip('7KDDZtaUaxw'), muscles:['Rectus abdominis','Obliques','Hip flexors'], cues:['Back flat against the pad, forearms on the rests, shoulders down away from your ears.','Raise bent knees to hip height, then curl your pelvis up a little; lower slowly to a still start.','No swinging. You did hanging knee raises in v1, so this supported version is your starting point.'] },
-        { name:'Hanging knee raise + pelvic tuck', light:'amber', earn:'Captain’s-chair sets are smooth for 3 × 10 with green sessions, and your grip and shoulders feel comfortable.', equipment:'Pull-up bar; begin from a still, active hang', reps:'6–10', video:clip('D8LB_n9MSzc'), muscles:['Rectus abdominis','Obliques','Hip flexors','Grip'], cues:['Start in an active hang with no swinging.','Lift bent knees, then gently tuck your tailbone toward your ribs at the top.','Lower slowly to a still hang. Straight-leg raises load the spine more and are not part of this ladder; toes-to-bar is out.'] }
+      knee: { name:'Knee-raise ladder', start:1, steps:[
+        { name:'Dead bug heel taps', light:'green', equipment:'Floor mat', reps:'8–10 / side', video:clip('ms67sX3YUU0'), muscles:['Deep abdominals','Six-pack'], cues:['Lie on your back, knees over hips.','Brace, tap one heel to the floor, bring it back.','Stop the moment your low back arches.'], easier:'Make the taps smaller.' },
+        { name:'Reverse crunch, small range', light:'amber', earn:'3 green weeks with no leg symptoms.', equipment:'Floor mat or bench', reps:'8–12', video:clip('XY8KzdDcMFg'), muscles:['Six-pack (lower)','Obliques'], cues:['Hips and knees bent about 90°.','Curl your pelvis a few inches off the floor.','Slow, no swinging.'] },
+        { name:'Captain’s-chair knee raise', light:'amber', earn:'3 × 12 smooth reverse crunches with green sessions.', equipment:'Captain’s chair', reps:'6–10', video:clip('7KDDZtaUaxw'), muscles:['Six-pack','Obliques','Hip flexors'], cues:['Back on the pad, shoulders down.','Raise bent knees to hips, then curl your pelvis up.','Lower slowly to a still start.'] },
+        { name:'Hanging knee raise', light:'amber', earn:'3 × 10 smooth captain’s-chair reps with green sessions.', equipment:'A free pull-up bar, if your club has one', reps:'6–10', video:clip('D8LB_n9MSzc'), muscles:['Six-pack','Obliques','Grip'], cues:['Start from a still hang.','Lift bent knees, tuck your tailbone at the top.','Lower to a still hang.'] }
       ]},
-      pallof: { name:'Anti-rotation ladder', group:'Anti-rotation', start:2, steps:[
-        { name:'Pallof hold', light:'green', equipment:'Cable at chest height + single handle', reps:'20–30 sec / side', video:clip('u_NK805sLG0'), muscles:['Obliques','Deep abdominals','Shoulders'], cues:['Stand side-on to the cable, hold the handle at your breastbone, then press it straight out.','Resist the pull: ribs down, hips square, breathing normally.','Hold, bring it back to your chest, and switch sides.'], easier:'Use a lighter load or stand a step closer to the cable.' },
-        { name:'Half-kneeling Pallof press', light:'green', equipment:'Cable at chest height + single handle; pad under the knee', reps:'8–10 / side', video:clip('k--dW53UQWs'), muscles:['Obliques','Deep abdominals','Glutes'], cues:['Half-kneel side-on to the cable with the inside knee down, and squeeze the glute of the down leg.','Press the handle straight out, pause 2 seconds, and bring it back—hips and ribs never turn.','Add load or step farther away only when every rep stays square.'] },
-        { name:'Standing Pallof press, split stance', light:'green', equipment:'Cable or band at chest height', reps:'8–10 / side', video:clip('f3R99GoYvCs'), muscles:['Obliques','Deep abdominals','Glutes','Shoulders'], cues:['Stand side-on in a split or narrow stance—the narrower the stance, the harder it gets.','Press out, pause 2 seconds, and return without your torso turning toward the cable.','Keep breathing, and end the set before your hips shift.'] },
-        { name:'Half-kneeling cable chop', light:'amber', earn:'Standing Pallof presses stay square at a challenging load for two green sessions.', equipment:'High cable + rope; pad under the knee', reps:'8 / side', video:clip('fYVKVAbbFTM'), muscles:['Obliques','Rectus abdominis','Upper back'], cues:['Half-kneel side-on to a high cable with the rope in both hands.','Pull down and across toward the opposite hip, turning through your hips and upper back—not your low back.','Moderate load, smooth speed, slow return. Russian twists stay out of this plan.'] }
+      side: { name:'Side-plank ladder', start:1, steps:[
+        { name:'Side plank from knees', light:'green', equipment:'Floor mat', reps:'20–30 sec / side', video:clip('y_WW7_c4O8k'), muscles:['Obliques','Side hip'], cues:['Elbow under shoulder, knees bent.','Make a long line from shoulders to knees.','End before your hips sag.'], easier:'3 × 10-second holds with a breath between.' },
+        { name:'Full side plank', light:'green', equipment:'Floor mat', reps:'15–30 sec / side', video:clip('44ND4bOB-T0'), muscles:['Obliques','Side hip','Shoulders'], cues:['Legs straight, feet staggered.','Push the floor away.','End before your hips drop.'] },
+        { name:'Side plank + top-leg lift', light:'green', equipment:'Floor mat', reps:'10–20 sec / side', video:clip('YttWDav65sQ'), muscles:['Obliques','Side hip'], cues:['Lift the top leg a few inches.','Keep hips stacked.','Lower before the bottom hip sags.'] }
       ]},
-      side: { name:'Side-plank ladder', group:'Side core', start:1, steps:[
-        { name:'Side plank from knees', light:'green', equipment:'Floor mat; knees bent, elbow under shoulder', reps:'20–30 sec / side', video:clip('y_WW7_c4O8k'), muscles:['Obliques','Quadratus lumborum','Glute medius'], cues:['Set your elbow below your shoulder and keep your knees bent.','Lift until your shoulders, hips, and knees make a long line.','End before your hips sag, you hold your breath, or symptoms appear.'], easier:'Use shorter holds—3 × 10 seconds with a breath between.' },
-        { name:'Full side plank', light:'green', equipment:'Floor mat; feet staggered, then stacked', reps:'15–30 sec / side', video:clip('44ND4bOB-T0'), muscles:['Obliques','Quadratus lumborum','Glute medius','Shoulders'], cues:['Elbow under shoulder, legs straight, feet staggered—stack them once that is easy.','Push the floor away and lift into one line from ankles to shoulders.','End the set before your hips drop or roll forward.'] },
-        { name:'Side plank + top-leg lift', light:'green', equipment:'Floor mat', reps:'10–20 sec / side', video:clip('YttWDav65sQ'), muscles:['Obliques','Glute medius','Quadratus lumborum'], cues:['From a full side plank, lift the top leg a few inches and hold.','Keep your hips stacked and high—do not roll forward or back.','Lower the leg before the bottom hip sags.'] }
-      ]},
-      carry: { name:'Carry ladder', group:'Carries', start:2, steps:[
-        { name:'Farmer carry', light:'green', equipment:'Two dumbbells + a clear, flat walking lane', reps:'30–40 sec', video:clip('p5MNNosenJc'), muscles:['Forearms/grip','Upper back','Trunk'], cues:['Pick the dumbbells up from a bench or rack if a floor pickup bothers your back.','Walk tall with equal loads, short quiet steps, and relaxed shoulders.','Stop before you lean, twist, hold your breath, or lose your grip.'], easier:'Static dumbbell hold from an elevated surface.' },
-        { name:'Suitcase carry', light:'green', equipment:'One dumbbell + a clear lane; pick it up from a bench or rack', reps:'20–30 sec / side', video:clip('IAa-5uP7tSY'), muscles:['Obliques','Quadratus lumborum','Grip'], cues:['Carry one dumbbell at your side; pick it up from a bench or rack if floor pickups bother your back.','Walk tall with short, quiet steps—do not lean away from or toward the weight.','Switch hands each set, and stop before you lean, twist, or hold your breath.'] },
-        { name:'Heavier suitcase carry', light:'amber', earn:'Your current dumbbell feels easy for 30 sec / side with green sessions. One-hand loads raise spine compression, so step up 5 lb at a time.', equipment:'One heavier dumbbell + a clear lane', reps:'30–40 sec / side', video:clip('IAa-5uP7tSY'), muscles:['Obliques','Quadratus lumborum','Grip','Upper back'], cues:['Same carry with the next dumbbell up.','Stay perfectly upright—if you lean, the weight is too heavy.','Keep walks short and controlled, and set the dumbbell down on a bench if bending bothers your back.'] }
+      carry: { name:'Carry ladder', start:2, steps:[
+        { name:'Farmer carry', light:'green', equipment:'Two dumbbells', reps:'30–40 sec', video:clip('p5MNNosenJc'), muscles:['Grip','Upper back','Trunk'], cues:['Walk tall with short, quiet steps.','Pick up from a bench if the floor bothers your back.','Stop before you lean.'], easier:'Stand and hold the weights.' },
+        { name:'Suitcase carry', light:'green', equipment:'One dumbbell', reps:'20–30 sec / side', video:clip('IAa-5uP7tSY'), muscles:['Obliques','Grip'], cues:['Weight in one hand; do not lean.','Short, quiet steps.','Switch hands each set.'] },
+        { name:'Heavier suitcase carry', light:'amber', earn:'30 sec / side feels easy with green sessions.', equipment:'One heavier dumbbell', reps:'30–40 sec / side', video:clip('IAa-5uP7tSY'), muscles:['Obliques','Grip','Upper back'], cues:['Go up one dumbbell size.','If you lean, it is too heavy.','Set it down on a bench if bending bothers you.'] }
       ]}
     };
 
+    const mainNote = 'Big lift: stop 2–3 reps short. Other moves: 1–2 short. Weeks 1–2: 2 sets each, 3 reps short.';
+    const liftBlocks = (lifting, cardio) => [['10','min warm-up'],[lifting,'min lifting'],[cardio,'min easy cardio']];
     const days = [
-      { key:'mon', short:'Mon', title:'A · Squat + side core', dose:'moderate', subtitle:'Back squat at your v1 weight for fewer reps, face pulls in the rests, then anti-rotation and side planks.', treadmill:'Treadmill first at an easy, talk-test pace—it is your warm-up. Want brisk or incline walking? Do it after the squats, or split 5 easy minutes before and 10 brisk after.', effort:'Squat RPE 6–7 with a new set every ~3 min. Core is moderate: end each set with 2–3 reps or seconds left. Running long? Stop the core pair after round 2.', ex:[use(lift.squat, { slot:'1A' }), use(lift.facePullSquat, { slot:'1B' }), ladderSlot('pallof', '2A', 3, 'Then 2B'), ladderSlot('side', '2B', 3, '30–45 sec rest after the pair')] },
-      { key:'tue', short:'Tue', title:'B · Abs day 1 + pull-up/dip', dose:'hard', subtitle:'The pull-up/dip pair from v1 first, then your first hard core session: front-core, crunch, and knee-raise ladders, with the bending work last.', treadmill:'Brisk walking is fine today, with a gentle 3–8% incline if your back likes it. Do not hold the rails.', effort:'Neutral-spine sets end 1–3 reps short of failure; crunch and knee-raise sets keep 2–3 in reserve and never come within an hour of waking. Weeks 1–2: 2 sets per core slot.', ex:[use(lift.pullup, { slot:'1A' }), use(lift.dip, { slot:'1B' }), ladderSlot('front', '2A', 3, 'Then 2B'), ladderSlot('crunch', '2B', 3, '45–60 sec rest after the pair'), ladderSlot('knee', '3', 3, '45–60 sec rest')] },
-      { key:'wed', short:'Wed', title:'C · Bench + carries', dose:'moderate', subtitle:'Flat bench with chest-supported rows in the rests, then suitcase carries and side planks.', treadmill:'Easy-to-brisk walking first; a gentle incline is fine if your back likes it.', effort:'Bench RPE 7 with a new set every ~2:30–3:00 and a row set in each gap. Core is moderate: stop before your posture changes.', ex:[use(lift.bench, { slot:'1A' }), use(lift.rowBench, { slot:'1B' }), ladderSlot('carry', '2A', 3, 'Then 2B'), ladderSlot('side', '2B', 3, '45 sec rest after the pair')] },
-      { key:'thu', short:'Thu', title:'D · Back care + arms', dose:'light', subtitle:'A light McGill-style circuit grooves the brace between the two hard ab days, then chest, arms, and forearms.', treadmill:'Brisk walking is fine, with a gentle incline if your back likes it.', effort:'Core stays light on purpose (RPE 5 or less)—practice, not work. Run the three back-care moves as a circuit twice; accessories at RPE 7.', ex:[use(core.curlUp, { slot:'1A' }), use(core.sidePlank, { slot:'1B' }), use(core.birdDog, { slot:'1C' }), use(lift.inclineDb, { slot:'2A' }), use(lift.hammer, { slot:'2B' }), use(lift.reverseWrist, { slot:'3A' }), use(lift.behindBackWrist, { slot:'3B' })] },
-      { key:'fri', short:'Fri', title:'E · Deadlift + anti-rotation', dose:'moderate', subtitle:'Two deadlift work sets with seated presses in the rests, then Pallof work and easy dead bugs.', treadmill:'Treadmill first at an easy, talk-test pace—it is your warm-up. Want brisk or incline walking? Do it after the deadlifts, or split 5 easy minutes before and 10 brisk after.', effort:'Deadlift RPE 6–7 with a new set every ~3 min. All core work comes after the lift, at moderate effort.', ex:[use(lift.deadlift, { slot:'1A' }), use(lift.pressDeadlift, { slot:'1B' }), ladderSlot('pallof', '2A', 3, 'Then 2B'), use(core.deadBug, { slot:'2B' })] },
-      { key:'sat', short:'Sat', title:'F · Abs day 2 + carries', dose:'hard', subtitle:'Carries paired with face pulls, then your second hard core session: front-core and crunch ladders, with the bending work last.', treadmill:'Brisk walking is fine, with a gentle 3–8% incline if your back likes it. Do not hold the rails.', effort:'Same rules as Tuesday. Sunday off keeps 48 hours between this session and Monday’s squats. Add the optional knee raises only if 4+ minutes remain.', ex:[ladderSlot('carry', '1A', 2, 'Then 1B'), use(lift.facePullSat, { slot:'1B' }), ladderSlot('front', '2A', 3, 'Then 2B'), ladderSlot('crunch', '2B', 3, '45–60 sec rest after the pair'), ladderSlot('knee', '3', 2, 'Only if 4+ min remain', { optional:true })] }
+      { key:'mon', short:'Mon', title:'Upper A · Bench', dose:'moderate', subtitle:'Bench and back, then shoulders and arms.', blocks:liftBlocks('50','20'), note:mainNote, ex:[use(warm.upper,{ slot:'W' }), use(lift.bench,{ slot:'1A' }), use(lift.row,{ slot:'1B' }), use(lift.pulldown,{ slot:'2A' }), use(lift.incline,{ slot:'2B', rest:'90 sec after the pair' }), use(lift.lateral,{ slot:'3A' }), use(lift.overhead,{ slot:'3B' }), use(lift.inclineCurl,{ slot:'4' }), use(extra.easy,{ slot:'C' })] },
+      { key:'tue', short:'Tue', title:'Lower A · Squat', dose:'moderate', subtitle:'Squat, quads, hamstrings, and anti-twist core.', blocks:liftBlocks('55','20'), note:mainNote, ex:[use(warm.lower,{ slot:'W' }), use(lift.squat,{ slot:'1' }), use(lift.legPress,{ slot:'2A' }), use(lift.standCalf,{ slot:'2B' }), use(lift.rdl,{ slot:'3' }), use(lift.legCurl,{ slot:'4A' }), use(extra.taps,{ slot:'4B' }), use(extra.pogo,{ slot:'5' }), use(extra.easy,{ slot:'C' })] },
+      { key:'wed', short:'Wed', title:'Engine + Mobility', dose:'hard', subtitle:'Your one hard cardio day, then mobility and core.', blocks:[['40','min intervals'],['20','min mobility'],['10','min core']], note:'Intervals should feel hard but repeatable. Keep the last round as strong as the first.', ex:[use(extra.intervals,{ slot:'1' }), use(extra.mobility,{ slot:'2' }), ladderSlot('knee','3A',3,'Then 3B'), ladderSlot('carry','3B',3,'60 sec after the pair'), use(extra.nerve,{ slot:'4', optional:true })] },
+      { key:'thu', short:'Thu', title:'Upper B · Press + Pull', dose:'moderate', subtitle:'Overhead press, pull-ups, rows, and dips.', blocks:liftBlocks('50','20'), note:'Stop 1–2 reps short of failure. Weeks 1–2: 2 sets each, 3 reps short.', ex:[use(warm.upper,{ slot:'W' }), use(lift.shoulderPress,{ slot:'1A' }), use(lift.pullup,{ slot:'1B' }), use(lift.cableRow,{ slot:'2A' }), use(lift.dip,{ slot:'2B' }), use(lift.cableLateral,{ slot:'3A' }), use(lift.reverseFly,{ slot:'3B' }), use(lift.hammer,{ slot:'4' }), use(extra.easy,{ slot:'C' })] },
+      { key:'fri', short:'Fri', title:'Lower B · Deadlift', dose:'moderate', subtitle:'Deadlift, single-leg work, glutes, and abs.', blocks:liftBlocks('55','15'), note:mainNote + ' Grip or back tired? Do 2 deadlift sets.', ex:[use(warm.lower,{ slot:'W' }), use(lift.deadlift,{ slot:'1' }), use(lift.split,{ slot:'2' }), use(lift.glute,{ slot:'3A' }), use(lift.legExt,{ slot:'3B' }), use(lift.seatedCalf,{ slot:'4A' }), ladderSlot('crunch','4B',3,'60 sec after the pair'), use(extra.easy,{ slot:'C', sets:'15 min' })] },
+      { key:'sat', short:'Sat', title:'Long Cardio + Mobility', dose:'light', subtitle:'Easy and long, then mobility, core, balance, and jumps.', blocks:[['45–60','min easy cardio'],['20','min mobility'],['15','min core + balance']], note:'Nothing today should feel like a fight. A long walk or hike outside counts.', ex:[use(extra.easy,{ slot:'1', sets:'45–60 min', rest:'Alone first' }), use(extra.mobility,{ slot:'2' }), ladderSlot('front','3A',3,'Then 3B'), ladderSlot('side','3B',3,'45 sec after the pair'), use(extra.balance,{ slot:'4' }), use(extra.jumps,{ slot:'5', optional:true })] },
+      { key:'sun', short:'Sun', title:'Rest', dose:'rest', subtitle:'Recover. Muscle grows between workouts.', blocks:[['8k+','steps'],['7–9','hours sleep'],['0','lifting']], note:'Walk outside, eat well, and sleep on time.', ex:[] }
     ];
-    const dayNames = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    const doseLabels = { hard:'Hard core day', moderate:'Moderate core', light:'Light core · back care' };
-    const lightLabels = { green:'Green · start here', amber:'Amber · earn it first' };
-    const coreGroups = ['Anti-extension','Abs · crunch','Abs · knee raise','Anti-rotation','Side core','Carries','Brace practice','Back care (light)'];
-    const keepGroups = ['Squat','Bench','Deadlift','Pull-ups','Rows','Dips','Chest','Shoulders','Upper back','Arms + grip'];
 
-    const storeKey = 'back-aware-core-v2';
-    const getState = () => {
+    const dayNames = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const doseLabels = { hard:'Hard day', moderate:'Lift day', light:'Easy day', rest:'Rest day' };
+    const lightLabels = { green:'Green · start here', amber:'Amber · earn it first' };
+    const storeKey = 'long-game-v3';
+    const readStore = key => {
       try {
-        const state = JSON.parse(localStorage.getItem(storeKey) || '{}');
+        const state = JSON.parse(localStorage.getItem(key) || '{}');
         return state && typeof state === 'object' && !Array.isArray(state) ? state : {};
       } catch { return {}; }
     };
+    const getState = () => readStore(storeKey);
     const saveState = state => { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch {} };
+    // Keep ladder levels from v2. v3 adds an easier first step to the knee ladder, so shift that one up.
+    const carried = getState();
+    if (!carried.levels) {
+      const old = readStore('back-aware-core-v2');
+      if (Object.keys(old).length) {
+        carried.levels = Object.assign({}, old.levels, { knee:((old.levels && old.levels.knee) || 2) + 1 });
+        saveState(carried);
+      }
+    }
+    const today = () => new Date().toLocaleDateString('en-CA');
     const levelOf = (key, state) => {
       const saved = state.levels && typeof state.levels === 'object' ? state.levels[key] : undefined;
       return Number.isInteger(saved) && saved >= 1 && saved <= ladders[key].steps.length ? saved : ladders[key].start;
     };
-    const calendarDay = new Date().getDay();
-    const calendarDefault = calendarDay === 0 ? 0 : Math.max(0, calendarDay - 1);
+    const calendarDefault = (new Date().getDay() + 6) % 7;
     const savedSelectedDay = getState().selectedDay;
-    let selected = Number.isInteger(savedSelectedDay) && savedSelectedDay >= 0 && savedSelectedDay < days.length
-      ? savedSelectedDay
-      : calendarDefault;
-    const saveSelectedDay = day => {
-      const state = getState();
-      state.selectedDay = day;
-      saveState(state);
-    };
+    let selected = Number.isInteger(savedSelectedDay) && savedSelectedDay >= 0 && savedSelectedDay < days.length ? savedSelectedDay : calendarDefault;
     const tabs = document.getElementById('dayTabs'), list = document.getElementById('exerciseList');
 
     function resolve(item, state) {
@@ -265,68 +338,52 @@
       const ladder = ladders[item.ladder], level = levelOf(item.ladder, state);
       return { x:ladder.steps[level - 1], sets:item.sets + ' × ' + ladder.steps[level - 1].reps, key:'ladder-' + item.ladder, ladder:ladder, level:level };
     }
-
     function ladderNotes(r) {
       const previous = r.ladder.steps[r.level - 2];
       const earn = r.x.earn ? '<p class="replace"><strong>Earn this level:</strong> ' + r.x.earn + '</p>' : '';
-      const easier = '<p class="replace"><strong>Too much today?</strong> ' + (previous ? 'Tap Easier for Level ' + (r.level - 1) + ': ' + previous.name + '.' : r.x.easier) + '</p>';
+      const easierText = previous ? 'Tap Easier for level ' + (r.level - 1) + ': ' + previous.name + '.' : r.x.easier;
+      const easier = easierText ? '<p class="replace"><strong>Too much today?</strong> ' + easierText + '</p>' : '';
       const steps = r.ladder.steps.map((step, i) => '<li' + (i + 1 === r.level ? ' class="current"' : '') + '>' + step.name + ' <em>' + step.light + '</em></li>').join('');
       return earn + easier + '<p class="ladder-rule"><strong>Move up when:</strong> two green sessions in a row with every set at the top of the range.</p><ol class="steps">' + steps + '</ol>';
     }
-
     function cardHtml(day, item, index, state) {
-      const r = resolve(item, state), x = r.x, done = !!state[day.key + '-' + r.key];
+      const r = resolve(item, state), x = r.x, done = state[day.key + '-' + r.key] === today();
       const pattern = r.ladder ? r.ladder.name + ' · Level ' + r.level + ' of ' + r.ladder.steps.length : x.pattern;
       const lightTag = x.light ? '<span class="' + x.light + '">' + lightLabels[x.light] + '</span>' : '';
-      const level = r.ladder ? '<div class="level" role="group" aria-label="' + r.ladder.name + ' level"><button type="button" data-ladder="' + item.ladder + '" data-move="-1"' + (r.level === 1 ? ' disabled' : '') + '>− Easier</button><p>Level ' + r.level + ' of ' + r.ladder.steps.length + '<small>Saved for every day this ladder appears</small></p><button type="button" data-ladder="' + item.ladder + '" data-move="1"' + (r.level === r.ladder.steps.length ? ' disabled' : '') + '>Harder +</button></div>' : '';
-      const visual = '<a class="form-preview" href="' + x.video.source + '" target="_blank" rel="noopener"><img src="' + x.video.thumbnail + '" loading="lazy" alt="Form preview: ' + x.name + '"><span>Watch form demo ↗</span></a>';
-      const muscles = '<section class="main-muscles" aria-label="Main muscles"><p>Main muscles</p><div class="muscle-list">' + x.muscles.map(muscle => '<span>' + muscle + '</span>').join('') + '</div></section>';
-      const demos = '<a class="demo" href="' + x.video.source + '" target="_blank" rel="noopener">Play form demo on YouTube ↗</a>' + (x.altVideo ? '<a class="demo" href="' + x.altVideo.source + '" target="_blank" rel="noopener">Play ' + x.altVideo.label + ' demo on YouTube ↗</a>' : '');
-      const notes = r.ladder ? ladderNotes(r) : '<p class="replace"><strong>Replace it with:</strong> ' + x.replace + '</p>';
-      return '<article class="exercise card' + (item.optional ? ' optional' : '') + '"><div class="exercise-head"><div class="num">' + item.slot + '</div><div><p class="pattern">' + pattern + '</p><h3>' + x.name + '</h3><p class="equipment">' + x.equipment + '</p></div></div><div class="prescription"><span>' + r.sets + '</span><span>' + item.rest + '</span>' + lightTag + '</div>' + level + visual + muscles + demos + '<details class="details"' + (index === 0 ? ' open' : '') + '><summary>' + (r.ladder ? 'Form cues + ladder' : 'Form cues') + '</summary><ul>' + x.cues.map(c => '<li>' + c + '</li>').join('') + '</ul>' + notes + '</details><button type="button" class="complete' + (done ? ' done' : '') + '" data-complete="' + r.key + '" aria-pressed="' + done + '">' + (item.optional ? 'Mark optional set complete' : 'Mark movement complete') + ' <span aria-hidden="true">✓</span></button></article>';
+      const level = r.ladder ? '<div class="level" role="group" aria-label="' + r.ladder.name + ' level"><button type="button" data-ladder="' + item.ladder + '" data-move="-1"' + (r.level === 1 ? ' disabled' : '') + '>− Easier</button><p>Level ' + r.level + ' of ' + r.ladder.steps.length + '<small>Saved for this ladder</small></p><button type="button" data-ladder="' + item.ladder + '" data-move="1"' + (r.level === r.ladder.steps.length ? ' disabled' : '') + '>Harder +</button></div>' : '';
+      const visual = '<a class="form-preview" href="' + x.video.source + '" target="_blank" rel="noopener"><img src="' + x.video.thumbnail + '" loading="lazy" alt="Form preview: ' + x.name + '"><span>Watch demo ↗</span></a>';
+      const muscles = '<section class="main-muscles" aria-label="Works"><p>Works</p><div class="muscle-list">' + x.muscles.map(m => '<span>' + m + '</span>').join('') + '</div></section>';
+      const demos = x.links
+        ? '<div class="links">' + x.links.map(l => '<a href="' + l.source + '" target="_blank" rel="noopener">' + l.label + ' ↗</a>').join('') + '</div>'
+        : '<a class="demo" href="' + x.video.source + '" target="_blank" rel="noopener">Play form demo on YouTube ↗</a>' + (x.altVideo ? '<a class="demo" href="' + x.altVideo.source + '" target="_blank" rel="noopener">Play ' + x.altVideo.label + ' demo ↗</a>' : '');
+      const notes = r.ladder ? ladderNotes(r) : (x.replace ? '<p class="replace"><strong>Swap:</strong> ' + x.replace + '</p>' : '');
+      return '<article class="exercise card' + (item.optional ? ' optional' : '') + '"><div class="exercise-head"><div class="num">' + item.slot + '</div><div><p class="pattern">' + pattern + '</p><h3>' + x.name + '</h3><p class="equipment">' + x.equipment + '</p></div></div><div class="prescription"><span>' + r.sets + '</span><span>' + item.rest + '</span>' + lightTag + '</div>' + level + visual + muscles + demos + '<details class="details"' + (index === 0 ? ' open' : '') + '><summary>How to do it</summary><ul>' + x.cues.map(c => '<li>' + c + '</li>').join('') + '</ul>' + notes + '</details><button type="button" class="complete' + (done ? ' done' : '') + '" data-complete="' + r.key + '" aria-pressed="' + done + '">' + (item.optional ? 'Mark optional move done' : 'Mark move done') + ' <span aria-hidden="true">✓</span></button></article>';
     }
-
-    function renderWeek() {
-      const totals = {};
-      let coreSets = 0, keepSets = 0, hardAbSets = 0;
-      days.forEach(day => day.ex.forEach(item => {
-        if (item.optional) return;
-        const group = item.ladder ? ladders[item.ladder].group : item.group;
-        const sets = item.ladder ? item.sets : item.workSets;
-        totals[group] = (totals[group] || 0) + sets;
-        if (keepGroups.indexOf(group) >= 0) keepSets += sets; else coreSets += sets;
-        if (day.dose === 'hard' && ['front','crunch','knee'].indexOf(item.ladder) >= 0) hardAbSets += sets;
-      }));
-      const chips = groups => groups.filter(group => totals[group]).map(group => '<span>' + group + ' <strong>' + totals[group] + '</strong></span>').join('');
-      document.getElementById('coreWeek').innerHTML = chips(coreGroups);
-      document.getElementById('keepWeek').innerHTML = chips(keepGroups);
-      document.getElementById('weekTotal').innerHTML = '<strong>' + coreSets + ' core sets</strong> vs <strong>' + keepSets + ' upkeep sets</strong> each week once you are past weeks 1–2. ' + hardAbSets + ' of the core sets are hard ab-ladder sets on Tuesday and Saturday.';
-    }
-
     function render() {
       const day = days[selected], state = getState();
-      tabs.innerHTML = days.map((d, i) => '<button class="day ' + (i === selected ? 'active' : '') + '" aria-pressed="' + (i === selected) + '" data-day="' + i + '"><span>' + d.short + '</span><small>' + d.title.split(' · ')[0] + '</small></button>').join('');
+      tabs.innerHTML = days.map((d, i) => '<button type="button" class="day ' + (i === selected ? 'active' : '') + '" aria-pressed="' + (i === selected) + '" data-day="' + i + '"><span>' + d.short + '</span><small>' + doseLabels[d.dose].split(' ')[0] + '</small></button>').join('');
       document.getElementById('dayName').textContent = dayNames[selected];
       document.getElementById('dayTitle').textContent = day.title;
       document.getElementById('daySubtitle').textContent = day.subtitle;
       const dose = document.getElementById('dayDose');
       dose.textContent = doseLabels[day.dose];
       dose.className = 'dose ' + day.dose;
-      document.getElementById('treadmill').textContent = day.treadmill;
-      document.getElementById('effort').textContent = day.effort;
+      document.getElementById('format').innerHTML = day.blocks.map(b => '<div><span class="number">' + b[0] + '</span>' + b[1] + '</div>').join('') + '<p>' + day.note + '</p>';
       const planned = day.ex.filter(item => !item.optional);
-      document.getElementById('countNum').textContent = planned.filter(item => state[day.key + '-' + resolve(item, state).key]).length;
+      document.getElementById('countNum').textContent = planned.filter(item => state[day.key + '-' + resolve(item, state).key] === today()).length;
       document.getElementById('countTotal').textContent = planned.length;
-      list.innerHTML = day.ex.map((item, i) => cardHtml(day, item, i, state)).join('');
+      list.innerHTML = day.ex.length ? day.ex.map((item, i) => cardHtml(day, item, i, state)).join('') : '<article class="card info"><p class="kicker">Rest day</p><h2>Do nothing hard.</h2><p>Rest is part of the plan.</p></article>';
       tabs.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
         selected = Number(button.dataset.day);
-        saveSelectedDay(selected);
+        const next = getState();
+        next.selectedDay = selected;
+        saveState(next);
         render();
       }));
       list.querySelectorAll('[data-complete]').forEach(button => button.addEventListener('click', () => {
         const next = getState();
         const key = day.key + '-' + button.dataset.complete;
-        next[key] = !next[key];
+        next[key] = next[key] === today() ? false : today();
         saveState(next);
         render();
       }));
@@ -339,7 +396,6 @@
         render();
       }));
     }
-    renderWeek();
     render();
   </script>
 </body>

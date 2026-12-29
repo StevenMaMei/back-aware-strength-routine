@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173f35">
-  <title>Core v2 Research | Back-Aware Core</title>
+  <title>v3 Research | Long Game</title>
   <style>
     :root { --ink:#14231f; --muted:#596861; --paper:#fffdf8; --canvas:#f4f2ea; --moss:#1f5d4e; --deep:#123e34; --lime:#c9ed87; --amber:#ffefc8; --line:#d8d9d0; --shadow:0 12px 34px rgba(20,35,31,.09); }
     * { box-sizing:border-box; }
@@ -15,345 +15,139 @@
     .shell { width:min(100%,760px); margin:auto; padding:0 17px 100px; }
     header { padding:2.2rem 0 1.25rem; }
     .eyebrow,.kicker { margin:0; color:var(--moss); font-size:.74rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-    h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; letter-spacing:-.03em; line-height:1.1; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; letter-spacing:-.03em; line-height:1.1; }
     h1 { max-width:13ch; margin:.42rem 0 0; font-size:clamp(2.4rem,10vw,3.9rem); letter-spacing:-.04em; }
     h2 { margin:.25rem 0 .2rem; font-size:clamp(1.5rem,5.6vw,2rem); }
-    h3 { margin:1.3rem 0 .1rem; font-size:1.2rem; }
     p { margin:.6rem 0 0; }
     .muted { color:var(--muted); }
     .back { display:inline-grid; place-items:center; min-height:44px; margin-top:1rem; padding:.55rem .8rem; border-radius:.68rem; color:#fff; background:var(--deep); font-size:.85rem; font-weight:800; text-decoration:none; }
     .card { margin-top:1rem; padding:1.1rem; border:1px solid var(--line); border-radius:1.05rem; background:var(--paper); box-shadow:var(--shadow); }
     .card.summary { border-color:#b7d575; background:#f0f7e6; }
-    .toc { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1rem; }
-    .toc a { display:inline-flex; align-items:center; min-height:36px; padding:.28rem .65rem; border-radius:999px; color:#18463d; background:rgba(201,237,135,.8); font-size:.8rem; font-weight:800; text-decoration:none; }
     ul,ol { margin:.5rem 0 0; padding-left:1.2rem; }
     li { margin:.45rem 0; }
-    .table-wrap { margin-top:.7rem; overflow-x:auto; border:1px solid var(--line); border-radius:.8rem; }
-    table { width:100%; border-collapse:collapse; font-size:.86rem; }
-    th,td { padding:.55rem .65rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    th { color:var(--deep); background:#e7eee8; font-size:.76rem; letter-spacing:.06em; text-transform:uppercase; }
-    tr:last-child td { border-bottom:0; }
-    td.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
-    .light { display:inline-block; padding:.12rem .45rem; border-radius:999px; font-size:.74rem; font-weight:800; white-space:nowrap; }
-    .light.green { color:#1d5b3c; background:#e3f3cf; }
-    .light.amber { color:#6b4b0f; background:var(--amber); }
-    .light.red { color:#723021; background:#ffe0d2; }
     .takeaway { margin-top:1rem; padding:.75rem .85rem; border:1px solid #c9d5cb; border-radius:.8rem; color:#34564a; background:#e7eee8; font-size:.92rem; }
     .takeaway strong { color:var(--deep); }
-    .note { color:var(--muted); font-size:.86rem; }
-    .sources h3 { font-size:1.05rem; }
-    .sources ol { font-size:.82rem; color:#34443e; }
-    .sources li { margin:.38rem 0; }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
   </style>
 </head>
 <body>
   <main class="shell">
     <header>
-      <p class="eyebrow">Back-aware core · v2 · Research</p>
-      <h1>Why v2 looks like this.</h1>
-      <p class="muted">Researched October 11, 2026, around four questions: what builds the abs, how to train them with a sciatica-prone back, how little lifting keeps your strength, and what makes abs visible. Every study below was checked against its PubMed record. This is general fitness information, not medical advice.</p>
+      <p class="eyebrow">Long game · v3 · Research</p>
+      <h1>Why v3 looks like this.</h1>
+      <p class="muted">Checked December 29, 2026. Every study was looked up on PubMed. This is general information, not medical advice.</p>
       <a class="back" href="./">← Back to the routine</a>
-      <nav class="toc" aria-label="Sections"><a href="#short">Short version</a><a href="#building">Building abs</a><a href="#back">Back-aware core</a><a href="#lifts">Keeping the lifts</a><a href="#visible">Visible abs</a><a href="#week">The week</a><a href="#unknowns">Unknowns</a><a href="#sources">Sources</a></nav>
     </header>
 
-    <section class="card summary" id="short">
+    <section class="card summary">
       <p class="kicker">The short version</p>
-      <h2>Six findings shaped the plan.</h2>
+      <h2>Six things that matter.</h2>
       <ol>
-        <li><strong>The big lifts don’t build your front abs.</strong> Squats and deadlifts work the back muscles as hard as any core exercise, but the abs need their own direct work.</li>
-        <li><strong>Hard beats long.</strong> Rollout-style training grew the six-pack muscle in a 10-week trial; planks and side planks held to failure did not.</li>
-        <li><strong>With a sciatica-prone back, bending is earned.</strong> Start with neutral-spine exercises, add crunch-type work gradually, and keep it out of the first hour after waking.</li>
-        <li><strong>Strength holds on very little.</strong> About one session per lift per week, at the usual weight, maintained strength and muscle for months.</li>
-        <li><strong>Lift first, abs after.</strong> Tired trunk muscles change how you lift, so fatiguing core work goes after squats and deadlifts—and order doesn’t affect muscle growth.</li>
-        <li><strong>Visible abs are mostly a body-fat question.</strong> Ab training builds the muscle; it doesn’t burn the fat on top of it.</li>
+        <li><strong>A fit heart and lungs.</strong> Aerobic fitness is one of the strongest signs of a long life.</li>
+        <li><strong>Lifting.</strong> Even 30–60 minutes a week is linked to lower death risk. More builds muscle.</li>
+        <li><strong>Walking.</strong> About 7,000 steps a day is linked to much lower death risk than 2,000.</li>
+        <li><strong>Power.</strong> Moving weight fast may matter even more than strength as you age.</li>
+        <li><strong>Sleep.</strong> Seven hours or more, at regular times.</li>
+        <li><strong>Waist.</strong> Keep it under half your height.</li>
       </ol>
     </section>
 
-    <section class="card" id="building">
-      <p class="kicker">1 · Building the abs</p>
-      <h2>Direct, progressive, and hard—not endless planks.</h2>
-
-      <h3>The big lifts aren’t enough</h3>
-      <p>Squats and deadlifts drive the back extensors as hard as core exercises do (<a href="https://pubmed.ncbi.nlm.nih.gov/23542879/" target="_blank" rel="noopener">Martuscello 2013</a>). The front of the trunk is another story: no extra abdominal activity at 80% of max compared with instability exercises (<a href="https://pubmed.ncbi.nlm.nih.gov/18076231/" target="_blank" rel="noopener">Hamlyn 2007</a>), no difference from stability-ball exercises across 50–100% of max (<a href="https://pubmed.ncbi.nlm.nih.gov/18296961/" target="_blank" rel="noopener">Nuzzo 2008</a>), and less rectus abdominis activity than a plank (<a href="https://pubmed.ncbi.nlm.nih.gov/21157393/" target="_blank" rel="noopener">Comfort 2011</a>).</p>
-
-      <h3>What actually grew the muscle</h3>
+    <section class="card">
+      <p class="kicker">1 · Heart and lungs</p>
+      <h2>Build a big engine.</h2>
       <ul>
-        <li>Ten weeks of rollout- and pike-type training, twice a week, thickened the rectus abdominis (effect sizes 0.97–1.62). Planks, side planks, and push-ups taken to failure did not change it (<a href="https://pubmed.ncbi.nlm.nih.gov/30539100/" target="_blank" rel="noopener">Takai 2017</a>).</li>
-        <li>Suspended push-ups to failure grew the rectus abdominis 27% in 8 weeks (<a href="https://pubmed.ncbi.nlm.nih.gov/31466083/" target="_blank" rel="noopener">Kohiruimaki 2019</a>); 36 weeks of Pilates grew it 21% on MRI (<a href="https://pubmed.ncbi.nlm.nih.gov/22357302/" target="_blank" rel="noopener">Dorado 2012</a>).</li>
-        <li>Six months of planks and side bridges, four times a week, added no trunk muscle beyond soccer training alone (<a href="https://pubmed.ncbi.nlm.nih.gov/23442276/" target="_blank" rel="noopener">Hoshikawa 2013</a>).</li>
+        <li>Each extra step up in fitness (1 MET) goes with 11–17% lower death risk (<a href="https://pubmed.ncbi.nlm.nih.gov/38599681/">Lang 2024</a>, a review of reviews; <a href="https://pubmed.ncbi.nlm.nih.gov/19454641/">Kodama 2009</a>).</li>
+        <li>In 122,000 patients sent for a treadmill test, fitter ones kept living longer, with no upper limit seen (<a href="https://pubmed.ncbi.nlm.nih.gov/30646252/">Mandsager 2018</a>).</li>
+        <li>Health guidelines: 150–300 moderate or 75–150 hard minutes a week, plus strength work on 2+ days (<a href="https://pubmed.ncbi.nlm.nih.gov/33239350/">WHO 2020</a>).</li>
+        <li>More helps up to about 300–600 moderate minutes a week (<a href="https://pubmed.ncbi.nlm.nih.gov/35876019/">Lee 2022</a>).</li>
+        <li>4 × 4-minute hard intervals raised VO2max more than the same work done easy, in fit men (<a href="https://pubmed.ncbi.nlm.nih.gov/17414804/">Helgerud 2007</a>).</li>
+        <li>Intervals raised VO2max more than steady cardio (<a href="https://pubmed.ncbi.nlm.nih.gov/26243014/">Milanović 2015</a>). Against steady cardio, only the longer plan clearly won: 2+ minute efforts, 15+ hard minutes, for weeks (<a href="https://pubmed.ncbi.nlm.nih.gov/30733142/">Wen 2019</a>).</li>
+        <li>Easy “zone 2” cardio is good but not magic; hard work matters too (<a href="https://pubmed.ncbi.nlm.nih.gov/40560504/">Storoschuk 2025</a>).</li>
+        <li>Cardio does not stop muscle or strength gains (<a href="https://pubmed.ncbi.nlm.nih.gov/34757594/">Schumann 2022</a>).</li>
       </ul>
-
-      <h3>Which exercises work the abs hardest</h3>
-      <p>Muscle-activity (EMG) rankings are a clue, not proof of growth (<a href="https://pubmed.ncbi.nlm.nih.gov/35006527/" target="_blank" rel="noopener">Vigotsky 2022</a>), but they line up with the training studies above.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Exercise</th><th>What the lab found</th></tr></thead>
-        <tbody>
-          <tr><td>Rollout (ball or wheel)</td><td>Upper abs 63%, lower abs 53%, obliques 46% of max, with low-back muscles under 10% (<a href="https://pubmed.ncbi.nlm.nih.gov/20436242/" target="_blank" rel="noopener">Escamilla 2010</a>). Wheel rollouts and hanging knee-ups ranked top in a second study (<a href="https://pubmed.ncbi.nlm.nih.gov/16649890/" target="_blank" rel="noopener">Escamilla 2006</a>).</td></tr>
-          <tr><td>Body saw</td><td>Rectus abdominis ~103% of max at ~2,420 N of spine compression—the most spine-sparing of the hard options tested (<a href="https://pubmed.ncbi.nlm.nih.gov/25111163/" target="_blank" rel="noopener">McGill 2015</a>).</td></tr>
-          <tr><td>Hanging knee raise</td><td>Bent-knee: rectus 70% at ~2,530 N. Straight-leg: 131%, but at ~3,060 N (McGill 2015).</td></tr>
-          <tr><td>Long-lever, tucked-pelvis plank</td><td>More upper abs, lower abs, and external oblique than a standard plank (<a href="https://pubmed.ncbi.nlm.nih.gov/25325773/" target="_blank" rel="noopener">Schoenfeld 2014</a>).</td></tr>
-          <tr><td>Crunch</td><td>Thickened the rectus ~36% more than a 90° leg raise on ultrasound (<a href="https://pubmed.ncbi.nlm.nih.gov/38288259/" target="_blank" rel="noopener">Gomirato 2023</a>).</td></tr>
-          <tr><td>McGill curl-up</td><td>Best ratio of ab challenge to spine load (<a href="https://pubmed.ncbi.nlm.nih.gov/9219209/" target="_blank" rel="noopener">Axler 1997</a>); hip-flexor (psoas) activity under 10%, vs 15–35% in sit-ups (<a href="https://pubmed.ncbi.nlm.nih.gov/9502361/" target="_blank" rel="noopener">Juker 1998</a>).</td></tr>
-          <tr><td>Side plank</td><td>The best challenge for the abdominal wall relative to hip-flexor load (Juker 1998).</td></tr>
-          <tr><td>Suitcase carry</td><td>More same-side abs and obliques than a static hold (<a href="https://pubmed.ncbi.nlm.nih.gov/38665162/" target="_blank" rel="noopener">Ellestad 2024</a>). One-hand loads raise spine compression: 30 kg in one hand was over 2,800 N vs 1,570 N split between hands (<a href="https://pubmed.ncbi.nlm.nih.gov/23384188/" target="_blank" rel="noopener">McGill 2013</a>).</td></tr>
-        </tbody>
-      </table></div>
-
-      <h3>How much, and how hard</h3>
-      <ul>
-        <li>No trial has tested ab-specific doses, so v2 borrows the general rules: more weekly sets build more muscle, with diminishing returns (<a href="https://pubmed.ncbi.nlm.nih.gov/27433992/" target="_blank" rel="noopener">Schoenfeld 2017</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/41343037/" target="_blank" rel="noopener">Pelland 2026</a>). Sets should end close to failure, but failure itself isn’t required (<a href="https://pubmed.ncbi.nlm.nih.gov/38970765/" target="_blank" rel="noopener">Robinson 2024</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/36334240/" target="_blank" rel="noopener">Refalo 2023</a>). Frequency matters little once weekly volume is equal (<a href="https://pubmed.ncbi.nlm.nih.gov/30558493/" target="_blank" rel="noopener">Schoenfeld 2019</a>).</li>
-        <li>Abdominal muscles are mixed fiber, about 55–58% slow-twitch (<a href="https://pubmed.ncbi.nlm.nih.gov/161688/" target="_blank" rel="noopener">Häggmark 1979</a>), so moderate reps (6–15) or short, hard holds (10–30 seconds) fit better than marathon sets.</li>
-        <li>Make exercises harder rather than longer: a longer lever, a tucked pelvis, or added load all raise the demand (Schoenfeld 2014; <a href="https://pubmed.ncbi.nlm.nih.gov/19376473/" target="_blank" rel="noopener">Moraes 2009</a>).</li>
-        <li>Bracing—stiffening the whole midsection—gives more spine stability under load than “sucking in” (<a href="https://pubmed.ncbi.nlm.nih.gov/17207676/" target="_blank" rel="noopener">Grenier 2007</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/16996278/" target="_blank" rel="noopener">Vera-Garcia 2007</a>).</li>
-        <li>Don’t expect core work to move your squat much: it raises trunk strength a lot but athletic performance only a little (<a href="https://pubmed.ncbi.nlm.nih.gov/26589515/" target="_blank" rel="noopener">Prieske 2016</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/35061213/" target="_blank" rel="noopener">Saeterbakken 2022</a>).</li>
-      </ul>
-      <p class="takeaway"><strong>In v2:</strong> two hard ab days (Tuesday and Saturday) build to about 15 hard ab-ladder sets a week, with moderate oblique, anti-rotation, and carry work after the lifts. Ladders progress by lever, range, and load—never just by holding longer.</p>
+      <p class="takeaway"><strong>In v3:</strong> easy cardio five days, one 4 × 4 day, and daily steps.</p>
     </section>
 
-    <section class="card" id="back">
-      <p class="kicker">2 · Training around a sciatica-prone back</p>
-      <h2>Neutral first. Bending is earned.</h2>
-
-      <h3>Spine load of common ab exercises</h3>
-      <p>Modelled lower-back (L4/L5) compression in small groups of healthy young men. Treat it as a ranking, not a safety limit.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Exercise</th><th>Compression</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><td>Sit-up, knees bent or straight</td><td class="num">3,230–3,410 N</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/11415551/" target="_blank" rel="noopener">McGill 1995</a></td></tr>
-          <tr><td>Hanging straight-leg raise</td><td class="num">~3,060 N</td><td>McGill 2015</td></tr>
-          <tr><td>Bird dog, arm + leg</td><td class="num">over 3,000 N</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/9442191/" target="_blank" rel="noopener">Callaghan 1998</a></td></tr>
-          <tr><td>Walkout from a push-up</td><td class="num">~2,720 N</td><td>McGill 2015</td></tr>
-          <tr><td>Hanging bent-knee raise</td><td class="num">~2,530 N</td><td>McGill 2015</td></tr>
-          <tr><td>Bird dog, leg only</td><td class="num">under 2,500 N</td><td>Callaghan 1998</td></tr>
-          <tr><td>Body saw</td><td class="num">~2,420 N</td><td>McGill 2015</td></tr>
-        </tbody>
-      </table></div>
-
-      <h3>The crunch debate</h3>
-      <p>Pig spines bent thousands of times under load developed disc herniations (<a href="https://pubmed.ncbi.nlm.nih.gov/11114441/" target="_blank" rel="noopener">Callaghan 2001</a>), which is why some coaches ban crunches. Human data don’t show bending causes back pain: lumbar flexion while lifting wasn’t a risk factor (<a href="https://pubmed.ncbi.nlm.nih.gov/31775556/" target="_blank" rel="noopener">Saraceni 2020</a>), a review of 41 reviews found no consensus that postures cause it (<a href="https://pubmed.ncbi.nlm.nih.gov/31451200/" target="_blank" rel="noopener">Swain 2020</a>), and 1,141 soldiers doing sit-ups had the same injury rate as those doing core stabilization (<a href="https://pubmed.ncbi.nlm.nih.gov/20651013/" target="_blank" rel="noopener">Childs 2010</a>). No study has found a safe bending dose after sciatica, so v2 treats bending as something you earn and monitor, not something banned.</p>
-
-      <h3>Timing matters</h3>
-      <p>Discs are fuller after a night in bed, and bending stress on them is up to ~300% higher early in the morning than later in the day (<a href="https://pubmed.ncbi.nlm.nih.gov/3589804/" target="_blank" rel="noopener">Adams 1987</a>). In a randomized trial, people with chronic back pain who avoided bending soon after waking had less pain and fewer days in pain (<a href="https://pubmed.ncbi.nlm.nih.gov/9854759/" target="_blank" rel="noopener">Snook 1998</a>).</p>
-
-      <h3>Exercise and back pain</h3>
+    <section class="card">
+      <p class="kicker">2 · Muscle</p>
+      <h2>Lift for life, and for looks.</h2>
       <ul>
-        <li>Exercise helps chronic back pain—about 15 points on a 100-point pain scale versus no treatment (<a href="https://pubmed.ncbi.nlm.nih.gov/34580864/" target="_blank" rel="noopener">Hayden 2021</a>)—but “core stability” exercise isn’t better than other exercise (<a href="https://pubmed.ncbi.nlm.nih.gov/26742533/" target="_blank" rel="noopener">Saragiotto 2016</a>). Doing it consistently matters more than the type.</li>
-        <li>Deadlift-based training matched low-load motor-control exercise for back pain (<a href="https://pubmed.ncbi.nlm.nih.gov/25641309/" target="_blank" rel="noopener">Aasa 2015</a>), which supports keeping your barbell lifts at moderate effort.</li>
-        <li>For sciatica, structured exercise is a reasonable option (<a href="https://www.nice.org.uk/guidance/ng59" target="_blank" rel="noopener">NICE NG59</a>), and symptom-guided exercise beat sham exercise in severe sciatica (<a href="https://pubmed.ncbi.nlm.nih.gov/21494193/" target="_blank" rel="noopener">Albert 2012</a>).</li>
-        <li>Walking prevents recurrences: a progressive walking program kept people pain-free for a median 208 days versus 112 (<a href="https://pubmed.ncbi.nlm.nih.gov/38908392/" target="_blank" rel="noopener">Pocovi 2024</a>). Your 15-minute treadmill habit is back care, not just cardio.</li>
-        <li>Twisting under load combined with bending was the lab recipe for disc injury (<a href="https://pubmed.ncbi.nlm.nih.gov/16098646/" target="_blank" rel="noopener">Drake 2005</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/19815318/" target="_blank" rel="noopener">Marshall 2010</a>), and each lumbar segment only rotates about 1–2° anyway (<a href="https://pubmed.ncbi.nlm.nih.gov/17549527/" target="_blank" rel="noopener">Fujii 2007</a>). Rotate through the hips and upper back, resist rotation with Pallof presses, and skip Russian twists.</li>
+        <li>30–60 minutes of strength work a week goes with 10–20% lower death risk; more did not clearly add (<a href="https://pubmed.ncbi.nlm.nih.gov/35228201/">Momma 2022</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/35599175/">Shailendra 2022</a>).</li>
+        <li>For strength: heavy weights, full range, 2–3 sets, first in the session, 2+ days a week. For size: 10+ sets per muscle a week. Going to failure is not needed (<a href="https://pubmed.ncbi.nlm.nih.gov/41843416/">American College of Sports Medicine 2026</a>).</li>
+        <li>More weekly sets build more muscle, with shrinking returns (<a href="https://pubmed.ncbi.nlm.nih.gov/41343037/">Pelland 2026</a>).</li>
+        <li>Stopping a few reps short builds about as much muscle as going to failure (<a href="https://pubmed.ncbi.nlm.nih.gov/36334240/">Refalo 2023</a>). One early analysis found a bit more growth closer to failure (<a href="https://pubmed.ncbi.nlm.nih.gov/38970765/">Robinson 2024</a>).</li>
+        <li>Pairing moves (supersets) saves time (<a href="https://pubmed.ncbi.nlm.nih.gov/39903375/">Zhang 2025</a>).</li>
+        <li>Seated leg curls grew hamstrings more than lying ones (<a href="https://pubmed.ncbi.nlm.nih.gov/33009197/">Maeo 2021</a>). Overhead triceps work grew more than arms-down (<a href="https://pubmed.ncbi.nlm.nih.gov/35819335/">Maeo 2023</a>).</li>
+        <li>Lifting lowers body fat and belly (visceral) fat (<a href="https://pubmed.ncbi.nlm.nih.gov/34536199/">Wewege 2022</a>).</li>
       </ul>
-
-      <h3>Traffic lights used in v2</h3>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Light</th><th>Exercises</th><th>Rule</th></tr></thead>
-        <tbody>
-          <tr><td><span class="light green">Green</span></td><td>Dead bug (bent and long-lever), front plank, McGill curl-up, side planks, bird dog, Pallof hold and press, farmer and suitcase carries</td><td>Start here.</td></tr>
-          <tr><td><span class="light amber">Amber</span></td><td>Hard-style plank, body saw, kneeling rollout, floor crunch, cable crunch, reverse crunch, captain’s-chair and hanging knee raises, cable chop, heavier suitcase carry</td><td>Add after 2+ weeks of green sessions; bending ones go in the last part of the session, never within an hour of waking; stop at the first leg symptom.</td></tr>
-          <tr><td><span class="light red">Red</span></td><td>Sit-ups, V-ups, Russian twists, toes-to-bar, standing rollouts</td><td>Not in this plan.</td></tr>
-        </tbody>
-      </table></div>
-
-      <h3>Symptom rules</h3>
-      <p>v2’s green/amber/red session rating adapts a pain-monitoring model from tendon rehab (<a href="https://pubmed.ncbi.nlm.nih.gov/17307888/" target="_blank" rel="noopener">Silbernagel 2007</a>), made stricter because nerve pain behaves differently. Symptoms retreating toward the spine (centralizing) is a good sign; symptoms spreading down the leg means stop (<a href="https://pubmed.ncbi.nlm.nih.gov/30273918/" target="_blank" rel="noopener">May 2018</a>). Red flags—new bladder or bowel changes, saddle numbness, symptoms in both legs, worsening weakness—need urgent care, not a workout change (<a href="https://pubmed.ncbi.nlm.nih.gov/32438853/" target="_blank" rel="noopener">Finucane 2020</a>).</p>
-      <p class="takeaway"><strong>In v2:</strong> every ladder starts green; amber levels list an entry ticket on the card; bending work comes in the last part of the session and never within an hour of waking; red-list exercises are out.</p>
+      <p class="takeaway"><strong>In v3:</strong> upper and lower body twice each, about 10–12 hard sets for the big muscles, with the barbell lift first.</p>
     </section>
 
-    <section class="card" id="lifts">
-      <p class="kicker">3 · Keeping squat, bench, and deadlift</p>
-      <h2>Keep the weight. Cut the volume.</h2>
+    <section class="card">
+      <p class="kicker">3 · Power, grip, balance, bone</p>
+      <h2>The things people lose first with age.</h2>
       <ul>
-        <li>After 16 weeks of training, adults aged 20–35 kept their muscle and strength for 32 weeks on one-ninth of the volume—one session and one set per exercise a week. Adults aged 60–75 needed more (<a href="https://pubmed.ncbi.nlm.nih.gov/21131862/" target="_blank" rel="noopener">Bickel 2011</a>). A review reached the same conclusion: keep the load, and frequency and volume can drop a lot (<a href="https://pubmed.ncbi.nlm.nih.gov/33629972/" target="_blank" rel="noopener">Spiering 2021</a>).</li>
-        <li>Training once or twice a week with about half the volume kept squat strength and thigh size, while stopping lost 22.6% of strength in 8 weeks (<a href="https://pubmed.ncbi.nlm.nih.gov/28316261/" target="_blank" rel="noopener">Tavares 2017</a>). Once a week kept pro soccer players’ strength; once every two weeks did not (<a href="https://pubmed.ncbi.nlm.nih.gov/21873897/" target="_blank" rel="noopener">Rønnestad 2011</a>).</li>
-        <li>A missed week costs little: six weeks off didn’t change bench or squat maxes in recreational lifters (<a href="https://pubmed.ncbi.nlm.nih.gov/12173951/" target="_blank" rel="noopener">Kraemer 2002</a>).</li>
+        <li>In adults aged 46–75, low muscle power predicted death better than low strength (<a href="https://pubmed.ncbi.nlm.nih.gov/40304660/">Araújo 2025</a>).</li>
+        <li>Weak grip goes with higher death risk (<a href="https://pubmed.ncbi.nlm.nih.gov/25982160/">Leong 2015</a>).</li>
+        <li>At 51–75, failing a 10-second one-leg stand went with higher death risk (<a href="https://pubmed.ncbi.nlm.nih.gov/35728834/">Araújo 2022</a>).</li>
+        <li>In active men around 44 with low bone mass, a year of lifting or jumping raised spine and whole-body density; only lifting raised hip density (<a href="https://pubmed.ncbi.nlm.nih.gov/26092649/">Hinton 2015</a>).</li>
       </ul>
-
-      <h3>Fitting it into 20 minutes</h3>
-      <ul>
-        <li>Pairing exercises produces the same long-term strength and muscle in less time (<a href="https://pubmed.ncbi.nlm.nih.gov/39903375/" target="_blank" rel="noopener">Zhang 2025</a>), and upper-body sets between squat sets didn’t reduce squat force or power (<a href="https://pubmed.ncbi.nlm.nih.gov/24942175/" target="_blank" rel="noopener">Ciccone 2014</a>). That’s why face pulls, rows, and presses sit inside the barbell rests.</li>
-        <li>Strength gains favor whatever comes first in a session, while muscle growth doesn’t depend on order (<a href="https://pubmed.ncbi.nlm.nih.gov/32077380/" target="_blank" rel="noopener">Nunes 2021</a>), so doing abs after the lift costs no ab growth.</li>
-        <li>Tired trunk muscles change lifting mechanics: 100 repeated lifts increased the bending load on the spine by 36% (<a href="https://pubmed.ncbi.nlm.nih.gov/9796671/" target="_blank" rel="noopener">Dolan 1998</a>), and a fatiguing workout increased forward lean in the squat (<a href="https://pubmed.ncbi.nlm.nih.gov/24662156/" target="_blank" rel="noopener">Hooper 2014</a>). Hard core work goes after squats and deadlifts.</li>
-        <li>An easy 15-minute warm-up (about 40% of aerobic capacity) improved leg-press strength about 3%, while a hard one (about 70%) reduced it about 4% (<a href="https://pubmed.ncbi.nlm.nih.gov/22692116/" target="_blank" rel="noopener">Barroso 2013</a>). Cardio and lifting coexist well for muscle and maximal strength over time (<a href="https://pubmed.ncbi.nlm.nih.gov/34757594/" target="_blank" rel="noopener">Schumann 2022</a>), though cardio in the same session can blunt lower-body strength gains in trained people (<a href="https://pubmed.ncbi.nlm.nih.gov/33751469/" target="_blank" rel="noopener">Petré 2021</a>).</li>
-        <li>Training 3 or 6 days a week gave similar results at equal volume (<a href="https://pubmed.ncbi.nlm.nih.gov/30363041/" target="_blank" rel="noopener">Saric 2019</a>), so spreading core work across six sessions is fine.</li>
-      </ul>
-      <p class="takeaway"><strong>In v2:</strong> one barbell lift per session, done first, with 2–3 work sets at your v1 weight and accessories in the rests. The walk stays easy before squats and deadlifts. Hard ab days sit 48+ hours apart, and none falls the day before squats or deadlifts.</p>
+      <p class="takeaway"><strong>In v3:</strong> fast lifting on the way up, carries, pull-ups, deadlifts, hops, small jumps, and one-leg balance.</p>
     </section>
 
-    <section class="card" id="visible">
-      <p class="kicker">4 · Visible abs</p>
-      <h2>Mostly body fat—and genes choose the order it leaves.</h2>
-
-      <h3>Ab exercise doesn’t spot-reduce</h3>
+    <section class="card">
+      <p class="kicker">4 · Mobility</p>
+      <h2>Lift through full range, then stretch a little.</h2>
       <ul>
-        <li>Six weeks of ab exercises, five days a week, improved ab endurance but didn’t change abdominal fat, waist size, or skinfolds compared with controls (<a href="https://pubmed.ncbi.nlm.nih.gov/21804427/" target="_blank" rel="noopener">Vispute 2011</a>). Adding 12 weeks of ab training to a diet didn’t shrink belly fat any further (<a href="https://pubmed.ncbi.nlm.nih.gov/25766455/" target="_blank" rel="noopener">Kordi 2015</a>).</li>
-        <li>People who trained one leg for 12 weeks lost fat from their arms and trunk, not the trained leg (<a href="https://pubmed.ncbi.nlm.nih.gov/23222084/" target="_blank" rel="noopener">Ramírez-Campillo 2013</a>). A 2022 meta-analysis of 13 such studies (1,158 people) found no local effect (<a href="https://doi.org/10.5114/hm.2022.110373" target="_blank" rel="noopener">Ramirez-Campillo 2022</a>). One small trial claiming spot reduction in 16 men has important caveats (<a href="https://pubmed.ncbi.nlm.nih.gov/38010201/" target="_blank" rel="noopener">Brobakken 2023</a>).</li>
+        <li>Lifting through a full range improves flexibility; extra stretching may not be needed (<a href="https://pubmed.ncbi.nlm.nih.gov/36622555/">Alizadeh 2023</a>).</li>
+        <li>Stretching gains top out around 10 minutes per muscle per week (<a href="https://pubmed.ncbi.nlm.nih.gov/39614059/">Ingram 2025</a>).</li>
+        <li>Stiffness in middle age is linked to higher death risk; no one has shown that stretching changes it (<a href="https://pubmed.ncbi.nlm.nih.gov/39165228/">Araújo 2024</a>).</li>
+        <li>Stretching did not prevent sports injuries; strength training did (<a href="https://pubmed.ncbi.nlm.nih.gov/24100287/">Lauersen 2014</a>).</li>
       </ul>
-
-      <h3>Where is the line?</h3>
-      <ul>
-        <li>No peer-reviewed study defines the body fat at which abs show. Coaching rules of thumb say roughly 10–15% for men and 15–22% for women.</li>
-        <li>Devices disagree: the same women after a diet measured 12.7% on DXA, 11.6% on bioimpedance, and 18.3% by skinfolds (<a href="https://pubmed.ncbi.nlm.nih.gov/28119632/" target="_blank" rel="noopener">Hulmi 2016</a>). Watch one method’s trend, not its number.</li>
-        <li>Where fat sits is strongly genetic: identical twins overfed the same amount stored fat in pair-specific places (<a href="https://pubmed.ncbi.nlm.nih.gov/2336074/" target="_blank" rel="noopener">Bouchard 1990</a>).</li>
-        <li>The muscle itself can grow (Dorado 2012), and a thicker rectus shows through a little sooner—which is why v2 still trains it hard.</li>
-      </ul>
-
-      <h3>What moves the fat</h3>
-      <ul>
-        <li><strong>Rate:</strong> about 0.5–1% of bodyweight per week (<a href="https://pubmed.ncbi.nlm.nih.gov/24864135/" target="_blank" rel="noopener">Helms 2014</a>). Athletes losing about 0.7% a week gained lean mass while a faster group didn’t (<a href="https://pubmed.ncbi.nlm.nih.gov/21558571/" target="_blank" rel="noopener">Garthe 2011</a>), and deficits above ~500 kcal a day blunted muscle gain from lifting (<a href="https://pubmed.ncbi.nlm.nih.gov/34623696/" target="_blank" rel="noopener">Murphy 2022</a>).</li>
-        <li><strong>Protein:</strong> the benefit for lifters plateaus around 1.6 g/kg/day in normal eating (<a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">Morton 2018</a>); in a hard deficit, 2.4 g/kg beat 1.2 g/kg for keeping muscle and losing fat (<a href="https://pubmed.ncbi.nlm.nih.gov/26817506/" target="_blank" rel="noopener">Longland 2016</a>).</li>
-        <li><strong>Sleep:</strong> dieting on 5.5 instead of 8.5 hours of sleep cut fat loss by more than half and increased muscle loss (<a href="https://pubmed.ncbi.nlm.nih.gov/20921542/" target="_blank" rel="noopener">Nedeltcheva 2010</a>).</li>
-        <li><strong>Food quality:</strong> fiber intake predicted weight loss and adherence on calorie-restricted diets (<a href="https://pubmed.ncbi.nlm.nih.gov/31174214/" target="_blank" rel="noopener">Miketinas 2019</a>), and people don’t eat less food to make up for alcohol (<a href="https://pubmed.ncbi.nlm.nih.gov/30630543/" target="_blank" rel="noopener">Kwok 2019</a>).</li>
-        <li><strong>Lifting still helps:</strong> resistance training reduces body fat percentage and visceral fat on its own (<a href="https://pubmed.ncbi.nlm.nih.gov/34536199/" target="_blank" rel="noopener">Wewege 2022</a>).</li>
-      </ul>
-
-      <h3>Your 15-minute walk</h3>
-      <p>Estimated energy above rest for one 15-minute walk, using the ACSM walking equation:</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Speed, incline</th><th>METs</th><th>70 kg</th><th>90 kg</th></tr></thead>
-        <tbody>
-          <tr><td>3.0 mph, 0%</td><td class="num">3.3</td><td class="num">42 kcal</td><td class="num">54 kcal</td></tr>
-          <tr><td>3.0 mph, 5%</td><td class="num">5.4</td><td class="num">80 kcal</td><td class="num">103 kcal</td></tr>
-          <tr><td>3.0 mph, 10%</td><td class="num">7.4</td><td class="num">118 kcal</td><td class="num">152 kcal</td></tr>
-          <tr><td>3.5 mph, 0%</td><td class="num">3.7</td><td class="num">49 kcal</td><td class="num">63 kcal</td></tr>
-          <tr><td>3.5 mph, 5%</td><td class="num">6.1</td><td class="num">94 kcal</td><td class="num">120 kcal</td></tr>
-          <tr><td>3.5 mph, 10%</td><td class="num">8.5</td><td class="num">138 kcal</td><td class="num">177 kcal</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Holding the rails lowers the real cost. Six METs and up counts as vigorous, so the steeper rows are only for days your back is quiet.</p>
-      <p>Intensity barely changes fat loss when total work is matched (<a href="https://pubmed.ncbi.nlm.nih.gov/34822354/" target="_blank" rel="noopener">Steele 2021</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/25732273/" target="_blank" rel="noopener">Ross 2015</a>), so sprints and hard hills aren’t needed. Meaningful change takes roughly 150+ minutes of aerobic exercise a week (<a href="https://pubmed.ncbi.nlm.nih.gov/39724371/" target="_blank" rel="noopener">Jayedi 2024</a>); your six 15-minute walks give 90, so daily steps fill the gap—health benefits keep growing up to about 8,000–10,000 steps a day for adults under 60 (<a href="https://pubmed.ncbi.nlm.nih.gov/35247352/" target="_blank" rel="noopener">Paluch 2022</a>).</p>
-      <p class="takeaway"><strong>In v2:</strong> the “Abs are revealed” card covers rate, protein, sleep, steps, and tracking; the treadmill stays conversational. If you have a history of disordered eating, a medical condition, or take weight-loss medication, plan the diet side with a registered dietitian.</p>
+      <p class="takeaway"><strong>In v3:</strong> short drills in every warm-up and a 15–20 minute flow twice a week.</p>
     </section>
 
-    <section class="card" id="week">
-      <p class="kicker">5 · How v2 puts it together</p>
-      <h2>One lift, one core dose, every day.</h2>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Day</th><th>Barbell / upkeep</th><th>Core</th></tr></thead>
-        <tbody>
-          <tr><td>A · Mon</td><td>Back squat 3 × 3–5, face pulls in the rests</td><td>Moderate: anti-rotation + side-plank ladders</td></tr>
-          <tr><td>B · Tue</td><td>Pull-up / dip pair</td><td>Hard: front-core, crunch, and knee-raise ladders</td></tr>
-          <tr><td>C · Wed</td><td>Flat bench 3 × 3–5, rows in the rests</td><td>Moderate: carry + side-plank ladders</td></tr>
-          <tr><td>D · Thu</td><td>Incline press, hammer curls, wrist curls</td><td>Light: McGill curl-up, side plank, bird dog</td></tr>
-          <tr><td>E · Fri</td><td>Deadlift 2 × 3–5, seated presses in the rests</td><td>Moderate: anti-rotation ladder + dead bug</td></tr>
-          <tr><td>F · Sat</td><td>Face pulls</td><td>Hard: front-core and crunch ladders, carries</td></tr>
-        </tbody>
-      </table></div>
-      <p>After weeks 1–2, that’s about 41 core sets a week against 30 upkeep sets—15 of them hard ab-ladder sets. Every session starts with the 15-minute walk.</p>
+    <section class="card">
+      <p class="kicker">5 · Back and sciatica</p>
+      <h2>Keep moving, carefully.</h2>
+      <ul>
+        <li>For sciatica, exercise eased leg pain a little more than “stay active” advice short term, with no difference long term (<a href="https://pubmed.ncbi.nlm.nih.gov/26165218/">Fernandez 2015</a>).</li>
+        <li>Nerve gliding moves eased back pain with nerve symptoms; evidence quality varies (<a href="https://pubmed.ncbi.nlm.nih.gov/28704626/">Basson 2017</a>).</li>
+        <li>A walking program delayed back pain coming back (<a href="https://pubmed.ncbi.nlm.nih.gov/38908392/">Pocovi 2024</a>).</li>
+        <li>Discs take more bending stress early in the morning (<a href="https://pubmed.ncbi.nlm.nih.gov/3589804/">Adams 1987</a>), and avoiding early bending eased pain (<a href="https://pubmed.ncbi.nlm.nih.gov/9854759/">Snook 1998</a>).</li>
+        <li>In small lab studies, curl-ups gave the most ab work for the spine load among 12 moves (<a href="https://pubmed.ncbi.nlm.nih.gov/9219209/">Axler 1997</a>), and used the hip flexor less than sit-ups (<a href="https://pubmed.ncbi.nlm.nih.gov/9502361/">Juker 1998</a>).</li>
+        <li>Lifting one support in a bridge made the side abs work harder (<a href="https://pubmed.ncbi.nlm.nih.gov/22436839/">García-Vaquero 2012</a>). Plank shoulder taps use the same idea.</li>
+      </ul>
+      <p class="takeaway"><strong>In v3:</strong> the McGill “big three” in warm-ups, safe core ladders, no crunches in the first hour, and the green, amber, red pain rule. The <a href="research-v2.html">v2 research page</a> has the full core detail.</p>
     </section>
 
-    <section class="card" id="unknowns">
-      <p class="kicker">6 · What’s still uncertain</p>
-      <h2>Where the evidence runs thin.</h2>
+    <section class="card">
+      <p class="kicker">6 · Daily life</p>
+      <h2>Outside the gym.</h2>
       <ul>
-        <li>No trial has tested ab-specific sets, reps, or frequency, and the studies that measured ab growth are small (8–40 people). The dose in v2 is extrapolated from general muscle-building research.</li>
-        <li>Spine-load numbers come from small groups of healthy young men. Nobody knows a “safe” bending dose after sciatica—which is why your own symptom response decides each level.</li>
-        <li>Body-fat thresholds for visible abs aren’t validated, and measuring devices disagree by several points.</li>
-        <li>Maintenance studies mostly used newer lifters and lower-body exercises, and age changes the dose: adults over 60 needed more volume to keep muscle (Bickel 2011).</li>
-        <li>Some figures from the 2026 volume meta-analysis (Pelland) come from its preprint; the published numbers may differ slightly.</li>
+        <li>7,000 steps a day went with 47% lower death risk than 2,000 (<a href="https://pubmed.ncbi.nlm.nih.gov/40713949/">Ding 2025</a>). Under age 60, benefits grew up to 8,000–10,000 (<a href="https://pubmed.ncbi.nlm.nih.gov/35247352/">Paluch 2022</a>).</li>
+        <li>About 60–75 minutes of moderate activity a day can offset long sitting (<a href="https://pubmed.ncbi.nlm.nih.gov/27475271/">Ekelund 2016</a>).</li>
+        <li>Adults should sleep 7+ hours (<a href="https://pubmed.ncbi.nlm.nih.gov/26039963/">sleep societies 2015</a>). Regular timing mattered even more than length (<a href="https://pubmed.ncbi.nlm.nih.gov/37738616/">Windred 2024</a>).</li>
+        <li>Exercise eased depression symptoms in trials, with low confidence (<a href="https://pubmed.ncbi.nlm.nih.gov/38355154/">Noetel 2024</a>). It helps sleep (<a href="https://pubmed.ncbi.nlm.nih.gov/25596964/">Kredlow 2015</a>).</li>
+        <li>With lifting, protein added a little muscle, with no extra gain above about 1.6 g per kg (0.7 g per pound) a day (<a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>). When dieting hard, 2.4 g per kg beat 1.2 (<a href="https://pubmed.ncbi.nlm.nih.gov/26817506/">Longland 2016</a>).</li>
+        <li>To lose fat and keep muscle: lose 0.5–1% of body weight a week (<a href="https://pubmed.ncbi.nlm.nih.gov/24864135/">Helms 2014</a>); cutting more than about 500 calories a day blocked muscle gain (<a href="https://pubmed.ncbi.nlm.nih.gov/34623696/">Murphy 2022</a>).</li>
+        <li>Waist-to-height flags health risk better than BMI (<a href="https://pubmed.ncbi.nlm.nih.gov/22106927/">Ashwell 2012</a>), with half your height as a good line (<a href="https://pubmed.ncbi.nlm.nih.gov/20819243/">Browning 2010</a>).</li>
+        <li>A Mediterranean diet lowered heart events in older, higher-risk adults (<a href="https://pubmed.ncbi.nlm.nih.gov/29897866/">Estruch 2018</a>).</li>
+        <li>Light drinking showed no clear benefit; heavier drinking raised death risk (<a href="https://pubmed.ncbi.nlm.nih.gov/37000449/">Zhao 2023</a>).</li>
       </ul>
     </section>
 
-    <section class="card sources" id="sources">
-      <p class="kicker">Sources</p>
-      <h2>Studies cited on this page.</h2>
-      <h3>Building the abs</h3>
-      <ol>
-        <li>Martuscello JM, Nuzzo JL, Ashley CD, et al. 2013. Systematic review of core muscle activity during physical fitness exercises. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/23542879/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Hamlyn N, Behm DG, Young WB. 2007. Trunk muscle activation during dynamic weight-training exercises and isometric instability activities. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/18076231/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Nuzzo JL, McCaulley GO, Cormie P, et al. 2008. Trunk muscle activity during stability ball and free weight exercises. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/18296961/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Comfort P, Pearson SJ, Mather D. 2011. An electromyographical comparison of trunk muscle activity during isometric trunk and dynamic strengthening exercises. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/21157393/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Takai Y, Nakatani M, Akamine T, et al. 2017. Effect of Core Training on Trunk Flexor Musculature in Male Soccer Players. <em>Sports Med Int Open</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/30539100/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Kohiruimaki R, Maeo S, Kanehisa H. 2019. Suspended Push-up Training Augments Size of not only Upper Limb but also Abdominal Muscles. <em>Int J Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/31466083/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Dorado C, Calbet JA, Lopez-Gordillo A, et al. 2012. Marked effects of Pilates on the abdominal muscles: a longitudinal magnetic resonance imaging study. <em>Med Sci Sports Exerc</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/22357302/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Hoshikawa Y, Iida T, Muramatsu M, et al. 2013. Effects of stabilization training on trunk muscularity and physical performances in youth soccer players. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/23442276/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Vigotsky AD, Halperin I, Trajano GS, et al. 2022. Longing for a Longitudinal Proxy: Acutely Measured Surface EMG Amplitude is not a Validated Predictor of Muscle Hypertrophy. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/35006527/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Escamilla RF, Lewis C, Bell D, et al. 2010. Core muscle activation during Swiss ball and traditional abdominal exercises. <em>J Orthop Sports Phys Ther</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/20436242/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Escamilla RF, Babb E, DeWitt R, et al. 2006. Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training. <em>Phys Ther</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/16649890/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>McGill S, Andersen J, Cannon J. 2015. Muscle activity and spine load during anterior chain whole body linkage exercises: the body saw, hanging leg raise and walkout from a push-up. <em>J Sports Sci</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/25111163/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Schoenfeld BJ, Contreras B, Tiryaki-Sonmez G, et al. 2014. An electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise. <em>Sports Biomech</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/25325773/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Gomirato AP, Grenier SG. 2023. Diagnostic Ultrasound Shows Preferential Activation of Rectus Abdominis Segments with Exercises Targeting Upper Versus Lower Segments. <em>Int J Exerc Sci</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/38288259/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Axler CT, McGill SM. 1997. Low back loads over a variety of abdominal exercises: searching for the safest abdominal challenge. <em>Med Sci Sports Exerc</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/9219209/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Juker D, McGill S, Kropf P, et al. 1998. Quantitative intramuscular myoelectric activity of lumbar portions of psoas and the abdominal wall during a wide variety of tasks. <em>Med Sci Sports Exerc</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/9502361/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Ellestad SH, Holcomb TP, Swiergol AM, et al. 2024. The Quantification of Muscle Activation During the Loaded Carry Movement Pattern. <em>Int J Exerc Sci</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/38665162/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>McGill SM, Marshall L, Andersen J. 2013. Low back loads while walking and carrying: comparing the load carried in one hand or in both hands. <em>Ergonomics</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/23384188/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Schoenfeld BJ, Ogborn D, Krieger JW. 2017. Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis. <em>J Sports Sci</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/27433992/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Pelland JC, Remmert JF, Robinson ZP, et al. 2026. The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/41343037/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Robinson ZP, Pelland JC, Remmert JF, et al. 2024. Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/38970765/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Refalo MC, Helms ER, Trexler ET, et al. 2023. Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/36334240/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Schoenfeld BJ, Grgic J, Krieger J. 2019. How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis of studies examining the effects of resistance training frequency. <em>J Sports Sci</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/30558493/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Häggmark T, Thorstensson A. 1979. Fibre types in human abdominal muscles. <em>Acta Physiol Scand</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/161688/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Moraes AC, Pinto RS, Valamatos MJ, et al. 2009. EMG activation of abdominal muscles in the crunch exercise performed with different external loads. <em>Phys Ther Sport</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/19376473/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Grenier SG, McGill SM. 2007. Quantification of lumbar stability by using 2 different abdominal activation strategies. <em>Arch Phys Med Rehabil</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/17207676/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Vera-Garcia FJ, Elvira JL, Brown SH, et al. 2007. Effects of abdominal stabilization maneuvers on the control of spine motion and stability against sudden trunk perturbations. <em>J Electromyogr Kinesiol</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/16996278/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Prieske O, Muehlbauer T, Granacher U. 2016. The Role of Trunk Muscle Strength for Physical Fitness and Athletic Performance in Trained Individuals: A Systematic Review and Meta-Analysis. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/26589515/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Saeterbakken AH, Stien N, Andersen V, et al. 2022. The Effects of Trunk Muscle Training on Physical Fitness and Sport-Specific Performance in Young and Adult Athletes: A Systematic Review and Meta-Analysis. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/35061213/" target="_blank" rel="noopener">PubMed ↗</a></li>
-      </ol>
-      <h3>Training around a sciatica-prone back</h3>
-      <ol>
-        <li>McGill SM. 1995. The mechanics of torso flexion: situps and standing dynamic flexion manoeuvres. <em>Clin Biomech (Bristol)</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/11415551/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Callaghan JP, Gunning JL, McGill SM. 1998. The relationship between lumbar spine load and muscle activity during extensor exercises. <em>Phys Ther</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/9442191/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Callaghan JP, McGill SM. 2001. Intervertebral disc herniation: studies on a porcine model exposed to highly repetitive flexion/extension motion with compressive force. <em>Clin Biomech (Bristol)</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/11114441/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Saraceni N, Kent P, Ng L, et al. 2020. To Flex or Not to Flex? Is There a Relationship Between Lumbar Spine Flexion During Lifting and Low Back Pain? A Systematic Review With Meta-analysis. <em>J Orthop Sports Phys Ther</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/31775556/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Swain CTV, Pan F, Owen PJ, et al. 2020. No consensus on causality of spine postures or physical exposure and low back pain: A systematic review of systematic reviews. <em>J Biomech</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/31451200/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Childs JD, Teyhen DS, Casey PR, et al. 2010. Effects of traditional sit-up training versus core stabilization exercises on short-term musculoskeletal injuries in US Army soldiers: a cluster randomized trial. <em>Phys Ther</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/20651013/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Adams MA, Dolan P, Hutton WC. 1987. Diurnal variations in the stresses on the lumbar spine. <em>Spine (Phila Pa 1976)</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/3589804/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Snook SH, Webster BS, McGorry RW, et al. 1998. The reduction of chronic nonspecific low back pain through the control of early morning lumbar flexion. A randomized controlled trial. <em>Spine (Phila Pa 1976)</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/9854759/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Hayden JA, Ellis J, Ogilvie R, et al. 2021. Exercise therapy for chronic low back pain. <em>Cochrane Database Syst Rev</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/34580864/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Saragiotto BT, Maher CG, Yamato TP, et al. 2016. Motor control exercise for chronic non-specific low-back pain. <em>Cochrane Database Syst Rev</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/26742533/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Aasa B, Berglund L, Michaelson P, et al. 2015. Individualized low-load motor control exercises and education versus a high-load lifting exercise and education to improve activity, pain intensity, and physical performance in patients with low back pain: a randomized controlled trial. <em>J Orthop Sports Phys Ther</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/25641309/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Albert HB, Manniche C. 2012. The efficacy of systematic active conservative treatment for patients with severe sciatica: a single-blind, randomized, clinical, controlled trial. <em>Spine (Phila Pa 1976)</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/21494193/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Pocovi NC, Lin CC, French SD, et al. 2024. Effectiveness and cost-effectiveness of an individualised, progressive walking and education intervention for the prevention of low back pain recurrence in Australia (WalkBack): a randomised controlled trial. <em>Lancet</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/38908392/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Drake JD, Aultman CD, McGill SM, et al. 2005. The influence of static axial torque in combined loading on intervertebral joint failure mechanics using a porcine model. <em>Clin Biomech (Bristol)</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/16098646/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Marshall LW, McGill SM. 2010. The role of axial torque in disc herniation. <em>Clin Biomech (Bristol)</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/19815318/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Fujii R, Sakaura H, Mukai Y, et al. 2007. Kinematics of the lumbar spine in trunk rotation: in vivo three-dimensional analysis using magnetic resonance imaging. <em>Eur Spine J</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/17549527/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Silbernagel KG, Thomeé R, Eriksson BI, et al. 2007. Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. <em>Am J Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/17307888/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>May S, Runge N, Aina A. 2018. Centralization and directional preference: An updated systematic review with synthesis of previous evidence. <em>Musculoskelet Sci Pract</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/30273918/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Finucane LM, Downie A, Mercer C, et al. 2020. International Framework for Red Flags for Potential Serious Spinal Pathologies. <em>J Orthop Sports Phys Ther</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/32438853/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>National Institute for Health and Care Excellence. 2016, updated 2026. Low back pain and sciatica in over 16s: assessment and management (NG59). <a href="https://www.nice.org.uk/guidance/ng59" target="_blank" rel="noopener">NICE ↗</a></li>
-      </ol>
-      <h3>Keeping squat, bench, and deadlift</h3>
-      <ol>
-        <li>Bickel CS, Cross JM, Bamman MM. 2011. Exercise dosing to retain resistance training adaptations in young and older adults. <em>Med Sci Sports Exerc</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/21131862/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Spiering BA, Mujika I, Sharp MA, et al. 2021. Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/33629972/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Tavares LD, de Souza EO, Ugrinowitsch C, et al. 2017. Effects of different strength training frequencies during reduced training period on strength and muscle cross-sectional area. <em>Eur J Sport Sci</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/28316261/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Rønnestad BR, Nymark BS, Raastad T. 2011. Effects of in-season strength maintenance training frequency in professional soccer players. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/21873897/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Kraemer WJ, Koziris LP, Ratamess NA, et al. 2002. Detraining produces minimal changes in physical performance and hormonal variables in recreationally strength-trained men. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/12173951/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Zhang X, Weakley J, Li H, et al. 2025. Superset Versus Traditional Resistance Training Prescriptions: A Systematic Review and Meta-analysis Exploring Acute and Chronic Effects on Mechanical, Metabolic, and Perceptual Variables. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/39903375/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Ciccone AB, Brown LE, Coburn JW, et al. 2014. Effects of traditional vs. alternating whole-body strength training on squat performance. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/24942175/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Nunes JP, Grgic J, Cunha PM, et al. 2021. What influence does resistance exercise order have on muscular strength gains and muscle hypertrophy? A systematic review and meta-analysis. <em>Eur J Sport Sci</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/32077380/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Dolan P, Adams MA. 1998. Repetitive lifting tasks fatigue the back muscles and increase the bending moment acting on the lumbar spine. <em>J Biomech</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/9796671/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Hooper DR, Szivak TK, Comstock BA, et al. 2014. Effects of fatigue from resistance training on barbell back squat biomechanics. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/24662156/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Barroso R, Silva-Batista C, Tricoli V, et al. 2013. The effects of different intensities and durations of the general warm-up on leg press 1RM. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/22692116/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Schumann M, Feuerbacher JF, Sünkeler M, et al. 2022. Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/34757594/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Petré H, Hemmingsson E, Rosdahl H, et al. 2021. Development of Maximal Dynamic Strength During Concurrent Resistance and Endurance Training in Untrained, Moderately Trained, and Trained Individuals: A Systematic Review and Meta-analysis. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/33751469/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Saric J, Lisica D, Orlic I, et al. 2019. Resistance Training Frequencies of 3 and 6 Times Per Week Produce Similar Muscular Adaptations in Resistance-Trained Men. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/30363041/" target="_blank" rel="noopener">PubMed ↗</a></li>
-      </ol>
-      <h3>Visible abs</h3>
-      <ol>
-        <li>Vispute SS, Smith JD, LeCheminant JD, et al. 2011. The effect of abdominal exercise on abdominal fat. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/21804427/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Kordi R, Dehghani S, Noormohammadpour P, et al. 2015. Effect of abdominal resistance exercise on abdominal subcutaneous fat of obese women: a randomized controlled trial using ultrasound imaging assessments. <em>J Manipulative Physiol Ther</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/25766455/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Ramírez-Campillo R, Andrade DC, Campos-Jara C, et al. 2013. Regional fat changes induced by localized muscle endurance resistance training. <em>J Strength Cond Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/23222084/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Brobakken MF, Krogsaeter I, Helgerud J, et al. 2023. Abdominal aerobic endurance exercise reveals spot reduction exists: A randomized controlled trial. <em>Physiol Rep</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/38010201/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Hulmi JJ, Isola V, Suonpää M, et al. 2016. The Effects of Intensive Weight Reduction on Body Composition and Serum Hormones in Female Fitness Competitors. <em>Front Physiol</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/28119632/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Bouchard C, Tremblay A, Després JP, et al. 1990. The response to long-term overfeeding in identical twins. <em>N Engl J Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/2336074/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Helms ER, Aragon AA, Fitschen PJ. 2014. Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. <em>J Int Soc Sports Nutr</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/24864135/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Garthe I, Raastad T, Refsnes PE, et al. 2011. Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes. <em>Int J Sport Nutr Exerc Metab</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/21558571/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Murphy C, Koehler K. 2022. Energy deficiency impairs resistance training gains in lean mass but not strength: A meta-analysis and meta-regression. <em>Scand J Med Sci Sports</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/34623696/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Morton RW, Murphy KT, McKellar SR, et al. 2018. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. <em>Br J Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Longland TM, Oikawa SY, Mitchell CJ, et al. 2016. Higher compared with lower dietary protein during an energy deficit combined with intense exercise promotes greater lean mass gain and fat mass loss: a randomized trial. <em>Am J Clin Nutr</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/26817506/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Nedeltcheva AV, Kilkus JM, Imperial J, et al. 2010. Insufficient sleep undermines dietary efforts to reduce adiposity. <em>Ann Intern Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/20921542/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Miketinas DC, Bray GA, Beyl RA, et al. 2019. Fiber Intake Predicts Weight Loss and Dietary Adherence in Adults Consuming Calorie-Restricted Diets: The POUNDS Lost (Preventing Overweight Using Novel Dietary Strategies) Study. <em>J Nutr</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/31174214/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Kwok A, Dordevic AL, Paton G, et al. 2019. Effect of alcohol consumption on food energy intake: a systematic review and meta-analysis. <em>Br J Nutr</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/30630543/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Wewege MA, Desai I, Honey C, et al. 2022. The Effect of Resistance Training in Healthy Adults on Body Fat Percentage, Fat Mass and Visceral Fat: A Systematic Review and Meta-Analysis. <em>Sports Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/34536199/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Steele J, Plotkin D, Van Every D, et al. 2021. Slow and Steady, or Hard and Fast? A Systematic Review and Meta-Analysis of Studies Comparing Body Composition Changes between Interval Training and Moderate Intensity Continuous Training. <em>Sports (Basel)</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/34822354/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Ross R, Hudson R, Stotz PJ, et al. 2015. Effects of exercise amount and intensity on abdominal obesity and glucose tolerance in obese adults: a randomized trial. <em>Ann Intern Med</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/25732273/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Jayedi A, Soltani S, Emadi A, et al. 2024. Aerobic Exercise and Weight Loss in Adults: A Systematic Review and Dose-Response Meta-Analysis. <em>JAMA Netw Open</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/39724371/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Paluch AE, Bajpai S, Bassett DR, et al. 2022. Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts. <em>Lancet Public Health</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/35247352/" target="_blank" rel="noopener">PubMed ↗</a></li>
-        <li>Ramirez-Campillo R, Andrade DC, Clemente FM, et al. 2022. A proposed model to test the hypothesis of exercise-induced localized fat reduction (spot reduction), including a systematic review with meta-analysis. <em>Human Movement</em>. <a href="https://doi.org/10.5114/hm.2022.110373" target="_blank" rel="noopener">DOI ↗</a></li>
-      </ol>
+    <section class="card">
+      <p class="kicker">Limits</p>
+      <h2>Where the evidence is thin.</h2>
+      <ul>
+        <li>Most “live longer” findings come from watching people, not from trials. They show links, not proof.</li>
+        <li>No study has tested this exact plan.</li>
+        <li>Lifting beyond about an hour a week has not clearly added years. The extra sets are for muscle, strength, and looks.</li>
+        <li>Power, balance, and flexibility results come from middle-aged and older people, not young adults.</li>
+        <li>After leg pain, your own symptoms decide what is safe. A physical therapist can check you.</li>
+      </ul>
     </section>
-    <a class="back" href="./">← Back to the routine</a>
   </main>
 </body>
 </html>
