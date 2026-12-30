@@ -117,7 +117,7 @@
     <header>
       <p class="eyebrow">Long game · v3 · Planet Fitness</p>
       <h1>Live long. Look sharp.</h1>
-      <p class="muted">Lift to build muscle, train your heart, stay mobile, and protect your back. About <strong>70–95 minutes</strong>, Monday to Saturday, with Sunday off.</p>
+      <p class="muted">Lift to build muscle, train your heart, stay mobile, and protect your back. About <strong>60–95 minutes</strong>, Monday to Saturday, with Sunday off.</p>
       <div class="chips"><span class="chip">Lift 4× / week</span><span class="chip">Intervals 1×</span><span class="chip">Mobility + balance</span><span class="chip">Back-aware</span></div>
     </header>
 
@@ -141,7 +141,7 @@
         <tbody>
           <tr><td>Mon</td><td>Upper A</td><td>20 easy</td><td>85</td></tr>
           <tr><td>Tue</td><td>Lower A</td><td>20 easy</td><td>95</td></tr>
-          <tr><td>Wed</td><td>Intervals + mobility</td><td>4 × 4</td><td>70</td></tr>
+          <tr><td>Wed</td><td>Intervals + mobility</td><td>10 × 1</td><td>60</td></tr>
           <tr><td>Thu</td><td>Upper B</td><td>20 easy</td><td>85</td></tr>
           <tr><td>Fri</td><td>Lower B</td><td>15 easy</td><td>90</td></tr>
           <tr><td>Sat</td><td>Cardio + mobility</td><td>45–60 easy</td><td>80–95</td></tr>
@@ -150,7 +150,7 @@
       </table>
       <ul>
         <li>Chest, back, and shoulders get about 10–13 hard sets a week. Legs get about 20.</li>
-        <li>With warm-ups, cardio adds up to about 180–200 “moderate minutes” a week. Health guidelines ask for 150–300.</li>
+        <li>With warm-ups, cardio adds up to about 180–195 “moderate minutes” a week. Health guidelines ask for 150–300.</li>
       </ul>
     </section>
 
@@ -176,7 +176,7 @@
       <li>Body weight, as a weekly average.</li>
       <li>Photos from the front, side, and back, in the same light.</li>
       <li>Your best sets on squat, bench, and deadlift.</li>
-      <li>How far or fast you go in the 4-minute hard parts.</li>
+      <li>How far or fast you go in the 1-minute hard parts.</li>
       <li>How long you can stand on one leg with eyes closed.</li>
     </ul><p class="setup">Nothing changed after 8 weeks? Check food and sleep first.</p></section>
 
@@ -249,7 +249,7 @@
 
     const extra = {
       easy: move('easy-cardio', 'Easy cardio (Zone 2)', 'Heart · easy', 'Incline walk, elliptical, stair climber, or bike', '20 min', 'After lifting', clip('1RqY5EYOM0k'), ['Heart','Lungs'], ['You can talk in full sentences: about 3–4 out of 10 effort.','Pick the machine your back likes best.','Do not hold the treadmill rails.'], 'A brisk walk outside.'),
-      intervals: move('intervals-4x4', '4 × 4 intervals', 'Heart · VO2max', 'Elliptical, incline walk, bike, or arc trainer', '4 rounds × 4 min', '3 min easy between', clip('aR6tk20wz_4'), ['Heart','Lungs','Legs'], ['10 minutes easy warm-up.','4 minutes hard: you can only say a few words (8–9 out of 10).','3 minutes easy. Do 4 rounds, then 5 minutes cool-down.','Weeks 1–2: make the hard parts 2 minutes.','Stop if back or leg symptoms start.'], 'Any machine that lets you push hard without pain.'),
+      intervals: move('intervals-1min', '1-minute intervals', 'Heart · VO2max', 'Treadmill, bike, or escalator (stair climber)', '10 rounds × 1 min hard', '1 min easy between', clip('eSRidL6-j9c'), ['Heart','Lungs','Legs'], ['5 minutes easy warm-up.','1 minute hard: you can only say a few words (8 out of 10).','1 minute easy. Do 10 rounds, then 5 minutes easy.','Treadmill: walk uphill. Bike: add resistance. Escalator: go up a few levels.','Weeks 1–2: do 8 rounds.','Stop if back or leg symptoms start.'], 'When you want a bigger test: 4 minutes hard, 3 minutes easy, 4 times.', { links:[link('1-min timer','eSRidL6-j9c'), link('4 × 4 workout','aR6tk20wz_4')] }),
       mobility: move('mobility-flow', 'Mobility flow', 'Mobility · 15–20 min', 'Floor mat, bench, assisted pull-up bar', '1–2 rounds', 'Move calmly', clip('d9pOjXCKGN8'), ['Hips','Ankles','Upper back','Shoulders'], ['Couch stretch: 45 seconds per side.','90/90 hip switches: 6 per side.','Adductor rock-back: 8 per side.','Knee-to-wall ankle: 10 per side.','Open book: 6 per side. Wall slides: 10.','Dead hang (feet helping if needed): 20–30 seconds.','Week 3 on: do 2 rounds.','In the couch stretch, tuck your tailbone and keep ribs down.','Stop for any back or leg symptoms.'], '', { links:[link('Couch stretch','d9pOjXCKGN8'), link('90/90 hips','Y-L0s5uSQ-E'), link('Rock-back','EfoutrDC5tY'), link('Ankle','ElrpduJn92Y'), link('Open book','YMswmjk7Qj4'), link('Wall slides','oMSVe7PWJ3o'), link('Dead hang','0HBhuaD_S7M')] }),
       nerve: move('nerve-slider', 'Sciatic nerve slider', 'Back care · optional', 'Sit on a bench', '2 × 10 / side', 'Easy and smooth', clip('b38CzZ65bEI'), ['Sciatic nerve'], ['Only on days with no leg symptoms. Best learned from a physical therapist.','Sit tall. Straighten one knee while you look up.','Bend it back while you look down. No holding.','Gentle only. Stop if tingling starts.'], 'Skip it.'),
       pogo: move('pogo-hops', 'Pogo hops', 'Power · bones', 'Open floor', '2 × 20', '45 sec', clip('j0nl5dWuqN4'), ['Calves','Feet','Bones'], ['Small, quick hops on the balls of your feet.','Land soft and quiet; knees a little bent.','Weeks 1–2: 2 × 10. Skip on any back or leg symptom day.','Gym bans jumping? Do fast calf raises.'], 'Fast calf raises.'),
@@ -297,7 +297,7 @@
     const days = [
       { key:'mon', short:'Mon', title:'Upper A · Bench', dose:'moderate', subtitle:'Bench and back, then shoulders and arms.', blocks:liftBlocks('50','20','6'), note:mainNote, ex:[use(warm.upper,{ slot:'W' }), use(lift.bench,{ slot:'1A' }), use(lift.row,{ slot:'1B' }), use(lift.pulldown,{ slot:'2A' }), use(lift.incline,{ slot:'2B', rest:'90 sec after the pair' }), use(lift.lateral,{ slot:'3A' }), use(lift.overhead,{ slot:'3B' }), use(lift.inclineCurl,{ slot:'4' }), use(extra.easy,{ slot:'C' }), use(extra.stretchUpper,{ slot:'S' })] },
       { key:'tue', short:'Tue', title:'Lower A · Squat', dose:'moderate', subtitle:'Squat, quads, hamstrings, and anti-twist core.', blocks:liftBlocks('55','20','8'), note:mainNote, ex:[use(warm.lower,{ slot:'W' }), use(lift.squat,{ slot:'1' }), use(lift.legPress,{ slot:'2A' }), use(lift.standCalf,{ slot:'2B' }), use(lift.rdl,{ slot:'3' }), use(lift.legCurl,{ slot:'4A' }), use(extra.taps,{ slot:'4B' }), use(extra.pogo,{ slot:'5' }), use(extra.easy,{ slot:'C' }), use(extra.stretchLower,{ slot:'S' })] },
-      { key:'wed', short:'Wed', title:'Engine + Mobility', dose:'hard', subtitle:'Your one hard cardio day, then mobility and core.', blocks:[['40','min intervals'],['20','min mobility'],['10','min core']], note:'Intervals should feel hard but repeatable. Keep the last round as strong as the first.', ex:[use(extra.intervals,{ slot:'1' }), use(extra.mobility,{ slot:'2' }), ladderSlot('knee','3A',3,'Then 3B'), ladderSlot('carry','3B',3,'60 sec after the pair'), use(extra.nerve,{ slot:'4', optional:true })] },
+      { key:'wed', short:'Wed', title:'Engine + Mobility', dose:'hard', subtitle:'Your one hard cardio day, then mobility and core.', blocks:[['30','min intervals'],['20','min mobility'],['10','min core']], note:'Intervals should feel hard but repeatable. Keep the last round as strong as the first.', ex:[use(extra.intervals,{ slot:'1' }), use(extra.mobility,{ slot:'2' }), ladderSlot('knee','3A',3,'Then 3B'), ladderSlot('carry','3B',3,'60 sec after the pair'), use(extra.nerve,{ slot:'4', optional:true })] },
       { key:'thu', short:'Thu', title:'Upper B · Press + Pull', dose:'moderate', subtitle:'Overhead press, pull-ups, rows, and dips.', blocks:liftBlocks('50','20','6'), note:'Stop 1–2 reps short of failure. Weeks 1–2: 2 sets each, 3 reps short.', ex:[use(warm.upper,{ slot:'W' }), use(lift.shoulderPress,{ slot:'1A' }), use(lift.pullup,{ slot:'1B' }), use(lift.cableRow,{ slot:'2A' }), use(lift.dip,{ slot:'2B' }), use(lift.cableLateral,{ slot:'3A' }), use(lift.reverseFly,{ slot:'3B' }), use(lift.hammer,{ slot:'4' }), use(extra.easy,{ slot:'C' }), use(extra.stretchUpper,{ slot:'S' })] },
       { key:'fri', short:'Fri', title:'Lower B · Deadlift', dose:'moderate', subtitle:'Deadlift, single-leg work, glutes, and abs.', blocks:liftBlocks('55','15','8'), note:mainNote + ' Grip or back tired? Do 2 deadlift sets.', ex:[use(warm.lower,{ slot:'W' }), use(lift.deadlift,{ slot:'1' }), use(lift.split,{ slot:'2' }), use(lift.glute,{ slot:'3A' }), use(lift.legExt,{ slot:'3B' }), use(lift.seatedCalf,{ slot:'4A' }), ladderSlot('crunch','4B',3,'60 sec after the pair'), use(extra.easy,{ slot:'C', sets:'15 min' }), use(extra.stretchLower,{ slot:'S' })] },
       { key:'sat', short:'Sat', title:'Long Cardio + Mobility', dose:'light', subtitle:'Easy and long, then mobility, core, balance, and jumps.', blocks:[['45–60','min easy cardio'],['20','min mobility'],['15','min core + balance']], note:'Nothing today should feel like a fight. A long walk or hike outside counts.', ex:[use(extra.easy,{ slot:'1', sets:'45–60 min', rest:'Alone first' }), use(extra.mobility,{ slot:'2' }), ladderSlot('front','3A',3,'Then 3B'), ladderSlot('side','3B',3,'45 sec after the pair'), use(extra.balance,{ slot:'4' }), use(extra.jumps,{ slot:'5', optional:true })] },
